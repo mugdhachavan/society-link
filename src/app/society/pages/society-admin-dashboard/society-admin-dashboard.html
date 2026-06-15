@@ -1,0 +1,146 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="stats">
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">groups</mat-icon> Members</div>
+        <div class="v">{{ stats().m }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">fact_check</mat-icon> Pending approvals</div>
+        <div class="v">{{ stats().pending }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">report_problem</mat-icon> Open complaints</div>
+        <div class="v">{{ stats().openComplaints }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">poll</mat-icon> Active polls</div>
+        <div class="v">{{ stats().activePolls }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="grid">
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">inbox</mat-icon> Admin shortcuts</div>
+        </div>
+        <div class="btns">
+          <button mat-stroked-button type="button" (click)="go('/app/society/announcements')">
+            <mat-icon aria-hidden="true">campaign</mat-icon>
+            Announcements
+          </button>
+          <button mat-stroked-button type="button" (click)="go('/app/society/members')">
+            <mat-icon aria-hidden="true">groups</mat-icon>
+            Members
+          </button>
+          <button mat-stroked-button type="button" (click)="go('/app/society/polls')">
+            <mat-icon aria-hidden="true">poll</mat-icon>
+            Polls
+          </button>
+          <button mat-stroked-button type="button" (click)="go('/app/society/complaints')">
+            <mat-icon aria-hidden="true">report_problem</mat-icon>
+            Complaints
+          </button>
+          <button mat-stroked-button type="button" (click)="go('/app/society/events')">
+            <mat-icon aria-hidden="true">event</mat-icon>
+            Society Events
+          </button>
+          <button mat-stroked-button type="button" (click)="go('/app/society/verification')">
+            <mat-icon aria-hidden="true">fact_check</mat-icon>
+            Verification Requests
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">event</mat-icon> Upcoming events</div>
+        </div>
+        <div class="stack">
+          @for (e of events(); track e.id) {
+            <div class="evt">
+              <div class="a">{{ e.title }}</div>
+              <div class="b">{{ e.when }} Â· {{ e.where }}</div>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="grid2">
+    <div class="col">
+      <mat-card class="sl-card panel">
+        <mat-card-content>
+          <div class="ph">
+            <div class="t"><mat-icon aria-hidden="true">campaign</mat-icon> Latest announcements</div>
+            <button mat-button type="button" (click)="go('/app/society/announcements')">View all</button>
+          </div>
+          <div class="stack">
+            @for (a of announcements().slice(0, 3); track a.id) {
+              <app-society-announcement [ann]="a" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="sl-card panel">
+        <mat-card-content>
+          <div class="ph">
+            <div class="t"><mat-icon aria-hidden="true">poll</mat-icon> Active polls</div>
+            <button mat-button type="button" (click)="go('/app/society/polls')">Manage</button>
+          </div>
+          <div class="stack">
+            @for (p of polls().slice(0, 2); track p.id) {
+              <app-society-poll [poll]="p" [canCreate]="true" (vote)="vote($event)" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="col">
+      <mat-card class="sl-card panel">
+        <mat-card-content>
+          <div class="ph">
+            <div class="t"><mat-icon aria-hidden="true">fact_check</mat-icon> Pending approvals</div>
+            <button mat-button type="button" (click)="go('/app/society/verification')">Open</button>
+          </div>
+          <app-society-member-list
+            [isAdmin]="true"
+            [members]="[]"
+            [approvalRequests]="approvalRequests()"
+            (approve)="approveMember($event)"
+          />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="sl-card panel">
+        <mat-card-content>
+          <div class="ph">
+            <div class="t"><mat-icon aria-hidden="true">report_problem</mat-icon> Complaints</div>
+            <button mat-button type="button" (click)="go('/app/society/complaints')">View all</button>
+          </div>
+          <div class="stack">
+            @for (c of complaints().slice(0, 2); track c.id) {
+              <app-society-complaint-card [complaint]="c" [canResolve]="true" (resolve)="resolveComplaint($event)" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+

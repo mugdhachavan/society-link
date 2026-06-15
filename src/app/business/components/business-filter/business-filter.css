@@ -1,0 +1,70 @@
+.bf-card {
+  border: 1px solid var(--sl-border);
+  padding: 14px 14px 10px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.bf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.title mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.bf-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 960px) {
+  .bf-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .span2 {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 600px) {
+  .bf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: span 1;
+  }
+}
+

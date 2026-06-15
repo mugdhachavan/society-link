@@ -1,0 +1,19 @@
+<mat-card class="sl-card ann" [class.pinned]="ann.pinned">
+  <mat-card-content>
+    <div class="top">
+      <div class="t">
+        <mat-icon aria-hidden="true">{{ ann.pinned ? 'push_pin' : 'campaign' }}</mat-icon>
+        {{ ann.title }}
+      </div>
+      @if (ann.pinned) {
+        <mat-chip class="chip">Pinned</mat-chip>
+      }
+    </div>
+    <div class="body">{{ ann.body }}</div>
+    <div class="meta">
+      <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ ann.createdBy }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ ann.createdAt | date: 'MMM d, h:mm a' }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>
+

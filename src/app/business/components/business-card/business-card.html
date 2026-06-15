@@ -1,0 +1,82 @@
+<mat-card class="sl-card bc" (click)="onOpen()">
+  <div class="img" [style.backgroundImage]="'url(' + business.coverImage + ')'">
+    <button
+      mat-icon-button
+      class="save"
+      type="button"
+      (click)="onSave($event)"
+      [matTooltip]="business.saved ? 'Saved' : 'Save'"
+    >
+      <mat-icon aria-hidden="true">{{ business.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+    </button>
+    @if (business.verified) {
+      <div class="verified" matTooltip="Verified business">
+        <mat-icon aria-hidden="true">verified</mat-icon>
+        Verified
+      </div>
+    }
+  </div>
+
+  <mat-card-content class="content">
+    <div class="row">
+      <div class="name">
+        <mat-icon aria-hidden="true" class="catIc">{{ icon }}</mat-icon>
+        {{ business.name }}
+      </div>
+      <div
+        class="open"
+        [class.ok]="business.hours.status === 'Open'"
+        [class.warn]="business.hours.status === 'Closes soon'"
+        [class.bad]="business.hours.status === 'Closed'"
+      >
+        <span class="dot" aria-hidden="true"></span>
+        {{ business.hours.status }}
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="line">
+        <mat-icon aria-hidden="true">category</mat-icon>
+        <span>{{ business.categoryLabel ?? business.category }}</span>
+      </div>
+      <div class="line">
+        <mat-icon aria-hidden="true">place</mat-icon>
+        <span>{{ business.address }}</span>
+      </div>
+      <div class="line">
+        <mat-icon aria-hidden="true">near_me</mat-icon>
+        <span>{{ business.distanceLabel }} · {{ (business.distanceKm ?? 0) | number: '1.1-1' }} km</span>
+      </div>
+      <div class="line">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <span>{{ business.hours.todayLabel }}</span>
+      </div>
+    </div>
+
+    <div class="rating">
+      <div class="stars" aria-label="Rating">
+        @for (i of stars(); track i) {
+          <mat-icon aria-hidden="true">{{ starIcon(i) }}</mat-icon>
+        }
+      </div>
+      <div class="score">{{ business.rating | number: '1.1-1' }}</div>
+      <div class="count">({{ business.reviewCount }})</div>
+    </div>
+
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="onContact($event)">
+        <mat-icon aria-hidden="true">call</mat-icon>
+        Contact
+      </button>
+      <button mat-stroked-button type="button" (click)="onDirections($event)">
+        <mat-icon aria-hidden="true">navigation</mat-icon>
+        Directions
+      </button>
+      <button mat-raised-button color="primary" type="button" (click)="onOpen(); $event.stopPropagation()">
+        <mat-icon aria-hidden="true">info</mat-icon>
+        View
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+

@@ -1,0 +1,38 @@
+.page {
+  padding: 28px 0 50px;
+}
+
+.content {
+  text-align: center;
+  padding: 24px 14px;
+}
+
+.ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 136, 229, 0.1);
+  color: var(--sl-primary);
+  margin: 0 auto 10px;
+}
+
+.content h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.content p {
+  margin: 8px auto 14px;
+  max-width: 60ch;
+  color: var(--sl-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  a[mat-raised-button] {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,93 @@
+@if (item(); as i) {
+  <div class="wrap">
+    <div class="topbar">
+      <button mat-stroked-button type="button" (click)="back()">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        Back
+      </button>
+      <div class="crumb">Marketplace / <strong>{{ i.name }}</strong></div>
+    </div>
+
+    <div class="layout">
+      <mat-card class="sl-card hero">
+        <div class="img" [style.backgroundImage]="'url(' + (i.images.length ? i.images[0] : '') + ')'"></div>
+        <mat-card-content class="hc">
+          <div class="nameRow">
+            <div class="nm">{{ i.name }}</div>
+            <div class="price">
+              @if (i.price === 0) {
+                FREE
+              } @else {
+                {{ i.price | currency:'INR':'symbol':'1.0-0' }}
+              }
+            </div>
+          </div>
+          <div class="meta">
+            <span class="pill"><mat-icon aria-hidden="true">category</mat-icon> {{ i.category }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">verified</mat-icon> {{ i.condition }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ i.location }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">sell</mat-icon> {{ i.status }}</span>
+          </div>
+
+          <div class="desc">{{ i.description }}</div>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" type="button" (click)="chat(i)" [disabled]="i.status !== 'Available'">
+              <mat-icon aria-hidden="true">chat</mat-icon>
+              Chat with seller
+            </button>
+            <button mat-stroked-button type="button" (click)="toggleSave(i)">
+              <mat-icon aria-hidden="true">{{ i.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+              {{ i.saved ? 'Saved' : 'Save' }}
+            </button>
+            <button mat-stroked-button type="button" (click)="report(i)">
+              <mat-icon aria-hidden="true">flag</mat-icon>
+              Report
+            </button>
+            <button mat-stroked-button type="button" (click)="markSold(i)" [disabled]="i.status === 'Sold'">
+              <mat-icon aria-hidden="true">done_all</mat-icon>
+              Mark sold
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <aside class="side">
+        <app-seller-info-card [seller]="i.seller" [location]="i.location" />
+
+        <mat-card class="sl-card info">
+          <mat-card-content>
+            <div class="t">
+              <mat-icon aria-hidden="true">info</mat-icon>
+              Pickup-friendly details
+            </div>
+            <div class="p">Contact preference: <strong>{{ i.contactPreference }}</strong></div>
+            <div class="p">Status: <strong>{{ i.status }}</strong></div>
+          </mat-card-content>
+        </mat-card>
+      </aside>
+    </div>
+
+    <div class="sectionHead">
+      <div class="t">
+        <mat-icon aria-hidden="true">near_me</mat-icon>
+        Similar nearby items
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (s of similar(); track s.id) {
+        <app-marketplace-card [item]="s" (open)="openSimilar($event)" (save)="toggleSave($event)" (chat)="chat($event)" (report)="report($event)" />
+      }
+    </div>
+  </div>
+} @else {
+  <div class="wrap">
+    <mat-card class="sl-card nf">
+      <mat-card-content>
+        <div class="a">Item not found.</div>
+        <button mat-raised-button color="primary" type="button" (click)="back()">Back to marketplace</button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

@@ -1,0 +1,44 @@
+.sl-tags {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.sl-tags__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 10px 14px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.84);
+}
+
+.sl-tags__chips {
+  padding: 0 14px 10px 14px;
+}
+
+.sl-tags__chip {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.sl-tags__add {
+  padding: 0 14px 14px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sl-tags__field {
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  .sl-tags__add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sl-tags__add button {
+    width: 100%;
+  }
+}

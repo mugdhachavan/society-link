@@ -1,0 +1,49 @@
+<mat-card
+  class="sl-notif"
+  [class.is-unread]="!notification.read"
+  [class.is-emergency]="notification.type === 'Emergency alert'"
+>
+  <div class="sl-notif__row">
+    <div class="sl-notif__icon" aria-hidden="true">
+      <mat-icon>{{ notification.icon }}</mat-icon>
+    </div>
+
+    <div class="sl-notif__main">
+      <div class="sl-notif__top">
+        <div class="sl-notif__title">{{ notification.title }}</div>
+        <div class="sl-notif__time">{{ notification.createdAt | date: 'short' }}</div>
+      </div>
+
+      <div class="sl-notif__message">{{ notification.message }}</div>
+
+      <div class="sl-notif__bottom">
+        <mat-chip-set aria-label="Notification type">
+          <mat-chip class="sl-chip" [attr.data-group]="notification.group">{{ notification.type }}</mat-chip>
+        </mat-chip-set>
+
+        <div class="sl-notif__actions">
+          <button
+            mat-button
+            type="button"
+            *ngIf="!notification.read"
+            (click)="markRead.emit(notification.id)"
+            matTooltip="Mark as read"
+          >
+            Mark read
+          </button>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            *ngIf="notification.actionLabel"
+            (click)="action.emit(notification.id)"
+          >
+            {{ notification.actionLabel }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-card>
+

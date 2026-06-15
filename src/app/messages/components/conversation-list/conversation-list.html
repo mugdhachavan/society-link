@@ -1,0 +1,44 @@
+<mat-card class="sl-conv-card">
+  <div class="sl-conv-card__header">
+    <div class="sl-conv-card__title">Conversations</div>
+    <button mat-icon-button type="button" matTooltip="New chat (mock)" aria-label="New chat">
+      <mat-icon>edit_square</mat-icon>
+    </button>
+  </div>
+
+  <div class="sl-conv-list" role="list">
+    <button
+      class="sl-conv-row"
+      type="button"
+      role="listitem"
+      *ngFor="let c of conversations; trackBy: trackById"
+      [class.is-selected]="c.id === selectedId"
+      (click)="selectConversation.emit(c.id)"
+    >
+      <div class="sl-avatar" [style.background]="c.avatarColor" aria-hidden="true">{{ c.avatarText }}</div>
+
+      <div class="sl-conv-main">
+        <div class="sl-conv-top">
+          <div class="sl-conv-name">{{ c.title }}</div>
+          <div class="sl-conv-time" *ngIf="lastMessageAt(c) as t">{{ t | date: 'shortTime' }}</div>
+        </div>
+
+        <div class="sl-conv-bottom">
+          <div class="sl-conv-preview">{{ previewText(c) }}</div>
+          <div class="sl-conv-meta">
+            <span class="sl-type-badge" [attr.data-type]="c.type">{{ c.type }}</span>
+            <span
+              class="sl-unread"
+              *ngIf="c.unreadCount > 0"
+              [matBadge]="c.unreadCount"
+              matBadgeColor="warn"
+              matBadgeOverlap="false"
+              aria-label="Unread messages"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </button>
+  </div>
+</mat-card>
+

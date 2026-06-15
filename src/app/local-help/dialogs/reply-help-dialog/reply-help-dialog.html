@@ -1,0 +1,42 @@
+<div class="rhd">
+  <div mat-dialog-title class="rhd-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">chat</mat-icon>
+      Reply
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="rhd-content" [formGroup]="form">
+    <div class="summary">
+      @if (data.mode === 'help') {
+        <div class="a">{{ data.helpRequest?.title }}</div>
+        <div class="b">
+          {{ data.helpRequest?.category }} · {{ data.helpRequest?.urgency }} · {{ data.helpRequest?.area }}
+        </div>
+      } @else {
+        <div class="a">{{ data.recommendation?.question }}</div>
+        <div class="b">{{ data.recommendation?.area }}</div>
+      }
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Your message</mat-label>
+      <textarea matInput rows="4" formControlName="message" placeholder="Share a helpful contact / quick guidance / suggestion..." required></textarea>
+      @if (form.controls.message.touched && form.controls.message.invalid) {
+        <mat-error>Message is required</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions align="end" class="rhd-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="send()">
+      <mat-icon aria-hidden="true">send</mat-icon>
+      Send
+    </button>
+  </div>
+</div>
+

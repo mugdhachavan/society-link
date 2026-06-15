@@ -1,0 +1,47 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-notifs">
+  <div class="sl-notifs__main">
+    <div class="sl-notifs__top">
+      <div class="sl-notifs__filters">
+        <app-notification-filter
+          [active]="filter()"
+          [unreadCount]="unreadCount()"
+          (activeChange)="setFilter($event)"
+        />
+      </div>
+
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="markAllRead()"
+        [disabled]="unreadCount() === 0"
+        aria-label="Mark all as read"
+      >
+        <mat-icon>done_all</mat-icon>
+        Mark all as read
+      </button>
+    </div>
+
+    <div class="sl-notifs__list" *ngIf="filtered().length > 0; else empty">
+      <app-notification-card
+        *ngFor="let n of filtered()"
+        [notification]="n"
+        (markRead)="markRead($event)"
+        (action)="onAction($event)"
+      />
+    </div>
+
+    <ng-template #empty>
+      <mat-card class="sl-empty">
+        <mat-icon class="sl-empty__icon">notifications_off</mat-icon>
+        <div class="sl-empty__title">No notifications</div>
+        <div class="sl-empty__subtitle">You’re all caught up.</div>
+      </mat-card>
+    </ng-template>
+  </div>
+
+  <div class="sl-notifs__side">
+    <app-notification-settings [prefs]="prefs()" (prefsChange)="updatePrefs($event)" />
+  </div>
+</div>

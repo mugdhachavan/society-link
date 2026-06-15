@@ -1,0 +1,25 @@
+<mat-card class="sl-card sic">
+  <mat-card-content>
+    <div class="top">
+      <div class="av">{{ seller.name.slice(0, 1).toUpperCase() }}</div>
+      <div class="meta">
+        <div class="nm">
+          {{ seller.name }}
+          @if (seller.verified) {
+            <span class="ver" matTooltip="Verified resident">
+              <mat-icon aria-hidden="true">verified</mat-icon>
+              Verified
+            </span>
+          }
+        </div>
+        @if (location) {
+          <div class="loc">
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+            {{ location }}
+          </div>
+        }
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+

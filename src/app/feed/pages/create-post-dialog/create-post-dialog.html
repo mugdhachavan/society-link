@@ -1,0 +1,116 @@
+<div mat-dialog-title class="dlgTitle">
+  <div>
+    <div class="kicker">FEED</div>
+    <div class="ttl">Create post</div>
+    <div class="sub">Share an update with your community</div>
+  </div>
+  <button type="button" mat-icon-button mat-dialog-close class="closeBtn" aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="content">
+  <form class="grid" [formGroup]="form">
+    <div class="row">
+      <div class="fgrp">
+        <label class="lbl">Post category <span class="req">*</span></label>
+        <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+          <mat-select formControlName="category" placeholder="Select category">
+            @for (c of categories; track c.key) {
+              <mat-option [value]="c.key">{{ c.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="fgrp">
+        <label class="lbl">Visibility <span class="req">*</span></label>
+        <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+          <mat-select formControlName="visibility" placeholder="Select visibility">
+            @for (v of visibilities; track v.key) {
+              <mat-option [value]="v.key">{{ v.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <label class="lbl">Title <span class="opt">(optional)</span></label>
+      <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+        <input matInput formControlName="title" placeholder="Add a title" />
+      </mat-form-field>
+    </div>
+
+    <div class="fgrp">
+      <label class="lbl">Description <span class="req">*</span></label>
+      <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+        <textarea
+          matInput
+          rows="4"
+          formControlName="description"
+          placeholder="Write something..."
+        ></textarea>
+        @if (form.controls.description.touched && form.controls.description.invalid) {
+          <mat-error>Enter at least 10 characters</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <div class="fgrp">
+        <label class="lbl">Area <span class="req">*</span></label>
+        <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+          <mat-select formControlName="area" placeholder="Select area">
+            @for (a of data.areas; track a) {
+              <mat-option [value]="a">{{ a }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      @if (showPriority) {
+        <div class="fgrp">
+          <label class="lbl">Priority <span class="req">*</span></label>
+          <mat-form-field class="fld" appearance="outline" subscriptSizing="dynamic">
+            <mat-select formControlName="priority" placeholder="Select priority">
+              @for (p of priorities; track p.key) {
+                <mat-option [value]="p.key">{{ p.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      } @else {
+        <div></div>
+      }
+    </div>
+
+    <div class="upload">
+      <label class="uploadBtn">
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected(($any($event.target).files?.[0]) ?? null)"
+        />
+        <span>
+          <mat-icon aria-hidden="true">image</mat-icon>
+          Upload image
+        </span>
+      </label>
+
+      @if (form.value.imageDataUrl) {
+        <div class="preview">
+          <img [src]="form.value.imageDataUrl" alt="Preview" />
+          <button type="button" mat-icon-button class="remove" aria-label="Remove" (click)="removeImage()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Cancel</button>
+  <button mat-raised-button color="primary" type="button" (click)="submit()">Submit</button>
+</mat-dialog-actions>

@@ -1,0 +1,37 @@
+@import '../../admin.shared.css';
+
+.sl-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sl-card-name {
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.86);
+}
+
+.sl-card-sub {
+  margin-top: 2px;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.sl-card-meta {
+  margin-top: 6px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.sl-card-actions {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .sl-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+

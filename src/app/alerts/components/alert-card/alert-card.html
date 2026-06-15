@@ -1,0 +1,71 @@
+<mat-card class="sl-card acard" [class.emergency]="alert.severity === 'Emergency'">
+  <mat-card-content>
+    <div class="top">
+      <div class="left">
+        <div class="ic" [matTooltip]="alert.category">
+          <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+        </div>
+        <div class="meta">
+          <div class="titleRow">
+            <div class="title">{{ alert.title }}</div>
+            <mat-chip-set aria-label="Badges">
+              <mat-chip class="chip sev" [class]="severityClass">
+                <mat-icon aria-hidden="true">priority_high</mat-icon>
+                {{ alert.severity }}
+              </mat-chip>
+              <mat-chip class="chip st" [class]="statusClass">{{ alert.status }}</mat-chip>
+            </mat-chip-set>
+          </div>
+          <div class="sub">
+            <span class="pill"><mat-icon aria-hidden="true">category</mat-icon> {{ alert.category }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ alert.area }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ alert.createdAt | date: 'MMM d, h:mm a' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <button mat-icon-button type="button" [matMenuTriggerFor]="m" aria-label="More">
+        <mat-icon aria-hidden="true">more_vert</mat-icon>
+      </button>
+      <mat-menu #m="matMenu">
+        <button mat-menu-item type="button" (click)="onReport()">
+          <mat-icon aria-hidden="true">flag</mat-icon>
+          <span>Report misuse</span>
+        </button>
+        <button mat-menu-item type="button" disabled>
+          <mat-icon aria-hidden="true">public</mat-icon>
+          <span>{{ alert.visibility }}</span>
+        </button>
+      </mat-menu>
+    </div>
+
+    <div class="desc">{{ alert.description }}</div>
+
+    <div class="bottom">
+      <div class="who">
+        <span class="pill">
+          <mat-icon aria-hidden="true">person</mat-icon>
+          {{ alert.postedBy.name }}
+        </span>
+        @if (alert.postedBy.verified) {
+          <span class="ver" matTooltip="Verified">
+            <mat-icon aria-hidden="true">verified</mat-icon>
+            Verified
+          </span>
+        }
+        @if (alert.notifyNearby) {
+          <span class="notify" matTooltip="Notify nearby users enabled">
+            <mat-icon aria-hidden="true">notifications_active</mat-icon>
+            Notify nearby users
+          </span>
+        }
+      </div>
+
+      <button mat-stroked-button type="button" (click)="onResolve()" [disabled]="alert.status === 'Resolved'">
+        <mat-icon aria-hidden="true">task_alt</mat-icon>
+        Mark resolved
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+

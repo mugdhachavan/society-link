@@ -1,0 +1,71 @@
+.sic {
+  border: 1px solid var(--sl-border);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.sic mat-card-content {
+  padding: 12px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.av {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 136, 229, 0.12);
+  border: 1px solid rgba(30, 136, 229, 0.18);
+  font-weight: 1100;
+  color: color-mix(in srgb, var(--sl-primary) 80%, #0f172a);
+}
+
+.nm {
+  font-weight: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(30, 136, 229, 0.12);
+  border: 1px solid rgba(30, 136, 229, 0.22);
+  font-size: 11px;
+  font-weight: 1000;
+  color: color-mix(in srgb, var(--sl-primary) 82%, #0f172a);
+}
+
+.ver mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+}
+
+.loc {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sl-muted);
+  font-weight: 750;
+}
+
+.loc mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+

@@ -1,0 +1,48 @@
+<mat-card class="sl-card rc-card">
+  <div class="top">
+    <div class="ic" [matTooltip]="post.category ?? 'Recommendation'">
+      <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+    </div>
+    <div class="meta">
+      <div class="q">{{ post.question }}</div>
+      <div class="sub">
+        <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ post.area }}</span>
+        <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ post.postedAt | date:'shortTime' }}</span>
+        <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ post.postedBy.name }}</span>
+        @if (post.postedBy.verified) {
+          <span class="verified" matTooltip="Verified resident">
+            <mat-icon aria-hidden="true">verified</mat-icon>
+            Verified
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="s">
+      <mat-icon aria-hidden="true">forum</mat-icon>
+      {{ post.suggestedAnswers }} answers
+    </div>
+    <div class="s">
+      <mat-icon aria-hidden="true">thumb_up</mat-icon>
+      {{ post.upvotes }} upvotes
+    </div>
+  </div>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" type="button" (click)="onReply()">
+      <mat-icon aria-hidden="true">chat</mat-icon>
+      Reply
+    </button>
+    <button mat-stroked-button type="button" (click)="onUpvote()">
+      <mat-icon aria-hidden="true">thumb_up</mat-icon>
+      Upvote
+    </button>
+    <button mat-stroked-button type="button" (click)="onSave()">
+      <mat-icon aria-hidden="true">{{ post.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+      {{ post.saved ? 'Saved' : 'Save' }}
+    </button>
+  </div>
+</mat-card>
+

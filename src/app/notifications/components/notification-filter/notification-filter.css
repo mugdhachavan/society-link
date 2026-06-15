@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.sl-notif-tabs {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.sl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sl-tab__badge {
+  display: inline-flex;
+}
+
+@media (max-width: 720px) {
+  :host ::ng-deep .sl-notif-tabs .mdc-tab-scroller__scroll-area {
+    overflow-x: auto;
+  }
+}
+
+:host ::ng-deep .sl-notif-tabs .mdc-tab-scroller__scroll-area {
+  overflow-x: auto;
+}
+
+:host ::ng-deep .sl-notif-tabs .mdc-tab__text-label {
+  white-space: nowrap;
+}
+

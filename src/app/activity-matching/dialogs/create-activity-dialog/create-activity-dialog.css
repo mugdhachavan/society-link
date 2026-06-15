@@ -1,0 +1,58 @@
+.cad-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 18px 8px;
+}
+
+.cad-title .t {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.cad-title mat-icon {
+  color: var(--sl-primary);
+}
+
+.cad-content {
+  padding: 0 18px 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.cad-actions {
+  padding: 8px 18px 18px;
+}
+
+.cad-actions .mat-mdc-raised-button {
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.cad-actions .mat-mdc-button {
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: span 1;
+  }
+}
+

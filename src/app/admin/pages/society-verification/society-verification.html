@@ -1,0 +1,93 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<app-admin-table
+  title="Society verification queue"
+  subtitle="Approve or reject societies"
+  searchPlaceholder="Search societies"
+  [searchValue]="search()"
+  (searchValueChange)="setSearch($event)"
+  filterLabel="Status"
+  [filterValue]="statusFilter()"
+  [filterOptions]="[
+    { label: 'All statuses', value: null },
+    { label: 'Pending', value: 'Pending' },
+    { label: 'Approved', value: 'Approved' },
+    { label: 'Rejected', value: 'Rejected' }
+  ]"
+  (filterValueChange)="setStatus($event)"
+>
+  <div class="sl-admin-table-wrap">
+    <table mat-table class="sl-admin-mat-table" [dataSource]="dataSource" matSort>
+      <ng-container matColumnDef="societyName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Society Name</th>
+        <td mat-cell *matCellDef="let r">{{ r.societyName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="adminName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Admin Name</th>
+        <td mat-cell *matCellDef="let r">{{ r.adminName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="area">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Area</th>
+        <td mat-cell *matCellDef="let r">{{ r.area }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="totalMembers">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Members</th>
+        <td mat-cell *matCellDef="let r">{{ r.totalMembers }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let r">
+          <span class="sl-status-chip" [attr.data-status]="r.status">{{ r.status }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let r">
+          <button mat-icon-button type="button" [matMenuTriggerFor]="menu" aria-label="Actions">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item type="button" (click)="view(r)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
+            </button>
+            <button mat-menu-item type="button" (click)="approve(r)" [disabled]="r.status !== 'Pending'">
+              <mat-icon>check_circle</mat-icon>
+              <span>Approve</span>
+            </button>
+            <button mat-menu-item type="button" (click)="reject(r)" [disabled]="r.status !== 'Pending'">
+              <mat-icon>cancel</mat-icon>
+              <span>Reject</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+
+  <div class="sl-admin-mobile">
+    <mat-card *ngFor="let r of dataSource.filteredData">
+      <div class="sl-card-top">
+        <div class="sl-card-name">{{ r.societyName }}</div>
+        <span class="sl-status-chip" [attr.data-status]="r.status">{{ r.status }}</span>
+      </div>
+      <div class="sl-card-meta">{{ r.adminName }} · {{ r.area }} · {{ r.totalMembers }} members</div>
+      <div class="sl-card-actions">
+        <button mat-stroked-button type="button" (click)="view(r)">View</button>
+        <button mat-stroked-button type="button" (click)="approve(r)" [disabled]="r.status !== 'Pending'">Approve</button>
+        <button mat-stroked-button color="warn" type="button" (click)="reject(r)" [disabled]="r.status !== 'Pending'">Reject</button>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons />
+</app-admin-table>
+

@@ -1,0 +1,61 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="grid">
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">post_add</mat-icon> New announcement</div>
+        </div>
+
+        <div class="form" [formGroup]="form">
+          <mat-form-field appearance="outline">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Message</mat-label>
+            <textarea matInput rows="4" formControlName="body"></textarea>
+          </mat-form-field>
+
+          <div class="row">
+            <mat-slide-toggle formControlName="pinned">Pin announcement</mat-slide-toggle>
+            <button mat-raised-button color="primary" type="button" class="cta" (click)="publish()">
+              <mat-icon aria-hidden="true">campaign</mat-icon>
+              Publish
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">inbox</mat-icon> Published</div>
+        </div>
+
+        @if (pinnedFirst().length === 0) {
+          <div class="empty">No announcements yet.</div>
+        } @else {
+          <div class="stack">
+            @for (a of pinnedFirst(); track a.id) {
+              <div class="item">
+                <app-society-announcement [ann]="a" />
+                <div class="actions">
+                  <mat-slide-toggle [checked]="!!a.pinned" (change)="togglePin(a, $event)">Pinned</mat-slide-toggle>
+                  <button mat-button type="button" (click)="remove(a)">
+                    <mat-icon aria-hidden="true">delete</mat-icon>
+                    Remove
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

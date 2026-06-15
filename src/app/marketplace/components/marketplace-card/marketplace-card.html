@@ -1,0 +1,60 @@
+<mat-card class="sl-card mp" (click)="onOpen()">
+  <div class="img" [style.backgroundImage]="'url(' + (item.images.length ? item.images[0] : '') + ')'">
+    <button mat-icon-button class="save" type="button" (click)="onSave($event)" [matTooltip]="item.saved ? 'Saved' : 'Save'">
+      <mat-icon aria-hidden="true">{{ item.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+    </button>
+    <div class="status" [class]="statusClass">{{ item.status }}</div>
+  </div>
+
+  <mat-card-content class="content">
+    <div class="row">
+      <div class="name">
+        <mat-icon aria-hidden="true" class="cat">{{ icon }}</mat-icon>
+        {{ item.name }}
+      </div>
+      <div class="price">
+        @if (item.price === 0) {
+          FREE
+        } @else {
+          {{ item.price | currency: 'INR':'symbol':'1.0-0' }}
+        }
+      </div>
+    </div>
+
+    <div class="meta">
+      <span class="pill"><mat-icon aria-hidden="true">category</mat-icon> {{ item.category }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">verified</mat-icon> {{ item.condition }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ item.location }}</span>
+    </div>
+
+    <div class="seller">
+      <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ item.seller.name }}</span>
+      @if (item.seller.verified) {
+        <span class="ver" matTooltip="Verified resident">
+          <mat-icon aria-hidden="true">verified</mat-icon>
+          Verified
+        </span>
+      }
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="button" (click)="onChat($event)" [disabled]="item.status !== 'Available'">
+        <mat-icon aria-hidden="true">chat</mat-icon>
+        Chat
+      </button>
+      <button mat-icon-button type="button" [matMenuTriggerFor]="m" aria-label="More" (click)="$event.stopPropagation()">
+        <mat-icon aria-hidden="true">more_vert</mat-icon>
+      </button>
+      <mat-menu #m="matMenu">
+        <button mat-menu-item type="button" (click)="onReport()">
+          <mat-icon aria-hidden="true">flag</mat-icon>
+          <span>Report listing</span>
+        </button>
+        <button mat-menu-item type="button" disabled>
+          <mat-icon aria-hidden="true">contact_phone</mat-icon>
+          <span>{{ item.contactPreference }}</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,29 @@
+<mat-card class="sl-card rv">
+  <mat-card-content>
+    <div class="top">
+      <div class="who">
+        <div class="av">{{ review.userName.slice(0, 1).toUpperCase() }}</div>
+        <div>
+          <div class="nm">
+            {{ review.userName }}
+            @if (review.verified) {
+              <span class="ver" matTooltip="Verified resident">
+                <mat-icon aria-hidden="true">verified</mat-icon>
+              </span>
+            }
+          </div>
+          <div class="dt">{{ review.createdAt | date: 'MMM d' }}</div>
+        </div>
+      </div>
+
+      <div class="stars" aria-label="Rating">
+        @for (i of stars(); track i) {
+          <mat-icon aria-hidden="true">{{ icon(i) }}</mat-icon>
+        }
+      </div>
+    </div>
+
+    <div class="cmt">{{ review.comment }}</div>
+  </mat-card-content>
+</mat-card>
+

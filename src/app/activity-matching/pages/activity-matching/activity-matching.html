@@ -1,0 +1,133 @@
+<div class="wrap">
+  <div class="head">
+    <div class="heroCopy">
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+      <div class="heroStats">
+        <div class="statPill">
+          <span class="statValue">{{ nearbyFiltered().length }}</span>
+          <span class="statLabel">Nearby now</span>
+        </div>
+        <div class="statPill">
+          <span class="statValue">{{ myRequests().length }}</span>
+          <span class="statLabel">My requests</span>
+        </div>
+        <div class="statPill">
+          <span class="statValue">{{ joinedActivities().length }}</span>
+          <span class="statLabel">Joined</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="heroActions">
+      <button mat-button class="sl-create-btn" type="button" (click)="openCreateActivity()">
+        <span>Create Activity</span>
+        <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-card class="sl-card cta">
+    <mat-card-content class="ctaContent">
+      <div class="ctaIc" aria-hidden="true">
+        <mat-icon>sports_handball</mat-icon>
+      </div>
+      <div class="ctaText">
+        <div class="ctaTitle">Create an activity request</div>
+        <div class="ctaSub">Post what you want to do, when, and where and discover nearby people ready to join.</div>
+        <div class="ctaQuick">
+          <button mat-stroked-button type="button" (click)="openCreateActivity()">
+            <mat-icon aria-hidden="true">add</mat-icon>
+            Create request
+          </button>
+          <span class="hint" matTooltip="Frontend-only demo: cards update locally">Local demo</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <app-activity-filter [value]="filters()" (valueChange)="setFilters($event)" />
+
+  <div class="section">
+    <div class="sectionHead">
+      <div>
+        <div class="sectionTitle">
+          <mat-icon aria-hidden="true">near_me</mat-icon>
+          Nearby requests
+        </div>
+        <div class="sectionSub">Fresh matches around you sorted by what is happening soonest.</div>
+      </div>
+      <div class="count">{{ nearbyFiltered().length }} found</div>
+    </div>
+
+    <div class="grid">
+      @for (a of nearbyFiltered(); track a.id) {
+        <app-activity-card [activity]="a" (join)="onJoin($event)" />
+      }
+      @if (nearbyFiltered().length === 0) {
+        <mat-card class="sl-card empty">
+          <mat-card-content>
+            <div class="emptyTitle">No matches with selected filters.</div>
+            <div class="emptySub">Try widening distance or choosing "Any" for skill or status.</div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+  <div class="twoCol">
+    <div class="section">
+      <div class="sectionHead">
+        <div>
+          <div class="sectionTitle">
+            <mat-icon aria-hidden="true">assignment</mat-icon>
+            My activity requests
+          </div>
+          <div class="sectionSub">Track activities you created and fill open spots faster.</div>
+        </div>
+        <div class="count">{{ myRequests().length }}</div>
+      </div>
+
+      <div class="stack">
+        @for (a of myRequests(); track a.id) {
+          <app-activity-card [activity]="a" [dense]="true" />
+        }
+        @if (myRequests().length === 0) {
+          <mat-card class="sl-card empty small">
+            <mat-card-content>
+              <div class="emptyTitle">No requests yet.</div>
+              <div class="emptySub">Create one to start matching with neighbours.</div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sectionHead">
+        <div>
+          <div class="sectionTitle">
+            <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+            Joined activities
+          </div>
+          <div class="sectionSub">Everything you already signed up for, in one place.</div>
+        </div>
+        <div class="count">{{ joinedActivities().length }}</div>
+      </div>
+
+      <div class="stack">
+        @for (a of joinedActivities(); track a.id) {
+          <app-activity-card [activity]="a" [dense]="true" />
+        }
+        @if (joinedActivities().length === 0) {
+          <mat-card class="sl-card empty small">
+            <mat-card-content>
+              <div class="emptyTitle">Nothing joined yet.</div>
+              <div class="emptySub">Send a request to join an activity.</div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<mat-card class="sl-card hf-card">
+  <div class="hf-head">
+    <div class="title">
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      Filters
+    </div>
+    <button mat-button type="button" (click)="reset()">
+      <mat-icon aria-hidden="true">restart_alt</mat-icon>
+      Reset
+    </button>
+  </div>
+
+  <div class="hf-grid" [formGroup]="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        @for (c of categories; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Urgency</mat-label>
+      <mat-select formControlName="urgency">
+        @for (u of urgencies; track u) {
+          <mat-option [value]="u">{{ u }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        @for (s of statuses; track s) {
+          <mat-option [value]="s">{{ s }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-card>
+

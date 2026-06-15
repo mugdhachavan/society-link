@@ -1,0 +1,72 @@
+<mat-card class="sl-card hr-card" [class.emergency]="emergency">
+  <div class="top">
+    <div class="ic" [matTooltip]="req.category">
+      <mat-icon aria-hidden="true">{{ categoryIcon }}</mat-icon>
+    </div>
+
+    <div class="meta">
+      <div class="row">
+        <div class="title">{{ req.title }}</div>
+        <mat-chip-set class="chips" aria-label="Badges">
+          <mat-chip class="chip urgency" [class.low]="req.urgency==='Low'" [class.med]="req.urgency==='Medium'" [class.high]="req.urgency==='High'" [class.em]="req.urgency==='Emergency'">
+            <mat-icon aria-hidden="true">{{ urgencyIcon }}</mat-icon>
+            {{ req.urgency }}
+          </mat-chip>
+          <mat-chip class="chip status" [class.open]="req.status==='Open'" [class.progress]="req.status==='In Progress'" [class.solved]="req.status==='Solved'">
+            {{ req.status }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="sub">
+        <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ req.area }}</span>
+        <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ req.postedAt | date:'shortTime' }}</span>
+        <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ req.postedBy.name }}</span>
+        @if (req.postedBy.verified) {
+          <span class="verified" matTooltip="Verified resident">
+            <mat-icon aria-hidden="true">verified</mat-icon>
+            Verified
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="desc">{{ req.description }}</div>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" type="button" (click)="onReply()" [disabled]="req.status==='Solved'">
+      <mat-icon aria-hidden="true">chat</mat-icon>
+      Reply
+    </button>
+
+    <button mat-stroked-button type="button" (click)="onSave()">
+      <mat-icon aria-hidden="true">{{ req.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+      {{ req.saved ? 'Saved' : 'Save' }}
+    </button>
+
+    <button mat-stroked-button type="button" (click)="onMarkSolved()" [disabled]="req.status==='Solved'">
+      <mat-icon aria-hidden="true">task_alt</mat-icon>
+      Mark solved
+    </button>
+
+    <button mat-icon-button type="button" [matMenuTriggerFor]="m" aria-label="More">
+      <mat-icon aria-hidden="true">more_vert</mat-icon>
+    </button>
+    <mat-menu #m="matMenu">
+      <button mat-menu-item type="button" (click)="onReport()">
+        <mat-icon aria-hidden="true">flag</mat-icon>
+        <span>Report</span>
+      </button>
+      <button mat-menu-item type="button" disabled>
+        <mat-icon aria-hidden="true">visibility</mat-icon>
+        <span>{{ req.visibility }}</span>
+      </button>
+      <button mat-menu-item type="button" disabled>
+        <mat-icon aria-hidden="true">contact_phone</mat-icon>
+        <span>{{ req.contactPreference }}</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-card>
+

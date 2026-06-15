@@ -1,0 +1,38 @@
+<div class="sl-chat-header">
+  <button
+    class="sl-chat-header__back"
+    mat-icon-button
+    type="button"
+    (click)="back.emit()"
+    aria-label="Back to conversations"
+  >
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <div class="sl-chat-header__info">
+    <div class="sl-chat-header__title-row">
+      <div class="sl-chat-header__title">{{ title }}</div>
+      <span class="sl-type-badge" [attr.data-type]="type">{{ type }}</span>
+    </div>
+    <div class="sl-chat-header__status">{{ statusText }}</div>
+  </div>
+
+  <div class="sl-chat-header__actions">
+    <button mat-stroked-button type="button" (click)="block.emit()" matTooltip="Block (mock)">
+      <mat-icon>block</mat-icon>
+      Block
+    </button>
+
+    <button mat-icon-button type="button" [matMenuTriggerFor]="menu" aria-label="More actions">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item type="button" (click)="report.emit()">
+        <mat-icon>flag</mat-icon>
+        <span>Report (mock)</span>
+      </button>
+    </mat-menu>
+  </div>
+</div>
+

@@ -1,0 +1,30 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-admin-ana">
+  <div class="sl-admin-ana__kpis">
+    <app-admin-stat-card
+      *ngFor="let k of kpis"
+      [label]="k.label"
+      [value]="k.value"
+      [icon]="k.icon"
+      [hint]="k.hint"
+      [tone]="k.tone"
+    />
+  </div>
+
+  <div class="sl-admin-ana__charts">
+    <mat-card class="sl-admin-chart-card">
+      <div class="sl-admin-chart-card__title">Engagement trend</div>
+      <div class="sl-admin-chart-card__ph">Chart placeholder</div>
+    </mat-card>
+    <mat-card class="sl-admin-chart-card">
+      <div class="sl-admin-chart-card__title">Area heatmap</div>
+      <div class="sl-admin-chart-card__ph">Chart placeholder</div>
+    </mat-card>
+    <mat-card class="sl-admin-chart-card sl-admin-chart-card--wide">
+      <div class="sl-admin-chart-card__title">Reports by category</div>
+      <div class="sl-admin-chart-card__ph">Chart placeholder</div>
+    </mat-card>
+  </div>
+</div>
+

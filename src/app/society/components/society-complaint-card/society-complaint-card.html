@@ -1,0 +1,44 @@
+<mat-card class="sl-card cc">
+  <mat-card-content>
+    <div class="top">
+      <div class="t">
+        <mat-icon aria-hidden="true">report_problem</mat-icon>
+        {{ complaint.title }}
+      </div>
+      <mat-chip-set aria-label="Badges">
+        <mat-chip class="chip status" [class]="statusClass">{{ complaint.status }}</mat-chip>
+        <mat-chip class="chip pr" [class]="priorityClass">{{ complaint.priority }}</mat-chip>
+      </mat-chip-set>
+    </div>
+
+    <div class="grid">
+      <div class="kv">
+        <div class="k">Category</div>
+        <div class="v">{{ complaint.category }}</div>
+      </div>
+      <div class="kv">
+        <div class="k">Raised by</div>
+        <div class="v">{{ complaint.raisedBy }}</div>
+      </div>
+      <div class="kv">
+        <div class="k">Flat</div>
+        <div class="v">{{ complaint.flat }}</div>
+      </div>
+      <div class="kv">
+        <div class="k">Assigned to</div>
+        <div class="v">{{ complaint.assignedTo ?? '—' }}</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ complaint.createdAt | date: 'MMM d, h:mm a' }}</span>
+      @if (canResolve) {
+        <button mat-stroked-button type="button" (click)="onResolve()" [disabled]="complaint.status==='Resolved'">
+          <mat-icon aria-hidden="true">task_alt</mat-icon>
+          Mark resolved
+        </button>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
+

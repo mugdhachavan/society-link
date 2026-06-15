@@ -1,0 +1,29 @@
+<mat-card class="sl-settings">
+  <div class="sl-settings__title">Notification settings</div>
+  <div class="sl-settings__subtitle">Turn categories on/off (frontend-only).</div>
+
+  <div class="sl-settings__grid">
+    <mat-slide-toggle [checked]="prefs.activityRequests" (change)="onToggle('activityRequests', $event)">
+      Activity requests
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.businessEnquiries" (change)="onToggle('businessEnquiries', $event)">
+      Business enquiries
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.societyAnnouncements" (change)="onToggle('societyAnnouncements', $event)">
+      Society announcements
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.emergencyAlerts" (change)="onToggle('emergencyAlerts', $event)">
+      Emergency alerts
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.eventReminders" (change)="onToggle('eventReminders', $event)">
+      Event reminders
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.marketplaceMessages" (change)="onToggle('marketplaceMessages', $event)">
+      Marketplace messages
+    </mat-slide-toggle>
+    <mat-slide-toggle [checked]="prefs.recommendationReplies" (change)="onToggle('recommendationReplies', $event)">
+      Recommendation replies
+    </mat-slide-toggle>
+  </div>
+</mat-card>
+

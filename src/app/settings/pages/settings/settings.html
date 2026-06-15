@@ -1,0 +1,138 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-settings-page">
+  <mat-card class="sl-card sl-settings-shell">
+    <mat-card-content class="sl-settings-shell__content">
+      <mat-tab-group
+        class="sl-settings-tabs"
+        [selectedIndex]="tabIndex()"
+        (selectedIndexChange)="tabIndex.set($event)"
+        mat-stretch-tabs="false"
+        animationDuration="0ms"
+      >
+        <mat-tab label="Account">
+          <div class="sl-settings-pane">
+            <div class="sl-settings-grid">
+              <app-account-settings
+                (changePassword)="changePassword()"
+                (openNotifications)="openNotificationsTab()"
+                (blockedUsers)="blockedUsers()"
+                (deleteAccount)="deleteAccount()"
+                (logout)="logout()"
+              />
+
+              <mat-card class="sl-settings-note">
+                <div class="sl-settings-note__title">
+                  <mat-icon aria-hidden="true">verified_user</mat-icon>
+                  Safety tips
+                </div>
+                <div class="sl-settings-note__text">
+                  Keep your account secure: use a strong password and review notification settings to catch suspicious
+                  activity quickly.
+                </div>
+                <button mat-stroked-button type="button" class="sl-settings-note__cta" (click)="openNotificationsTab()">
+                  <mat-icon>notifications</mat-icon>
+                  Review notification preferences
+                </button>
+              </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Privacy">
+          <div class="sl-settings-pane">
+            <div class="sl-settings-grid">
+              <app-privacy-settings [value]="privacy()" (valueChange)="setPrivacy($event)" />
+
+              <mat-card class="sl-settings-note">
+                <div class="sl-settings-note__title">
+                  <mat-icon aria-hidden="true">shield</mat-icon>
+                  Privacy preview
+                </div>
+                <div class="sl-settings-note__text">
+                  These controls affect what other residents can see on your profile and how they can reach you.
+                </div>
+              </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Notifications">
+          <div class="sl-settings-pane">
+            <div class="sl-settings-grid">
+              <app-notification-settings [prefs]="notifPrefs()" (prefsChange)="updateNotifPrefs($event)" />
+
+              <mat-card class="sl-settings-note">
+                <div class="sl-settings-note__title">
+                  <mat-icon aria-hidden="true">inbox</mat-icon>
+                  Notification inbox
+                </div>
+                <div class="sl-settings-note__text">
+                  Fine-tune alerts here, or open the full inbox to see whatâ€™s new.
+                </div>
+                <button mat-flat-button color="primary" type="button" class="sl-settings-note__cta" (click)="viewNotificationsPage()">
+                  <mat-icon>open_in_new</mat-icon>
+                  Open notifications
+                </button>
+              </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Preferences">
+          <div class="sl-settings-pane">
+            <div class="sl-settings-grid">
+              <mat-card class="sl-settings-card">
+                <div class="sl-section__title">General preferences</div>
+                <div class="sl-section__subtitle">Personalize your app experience (frontend-only).</div>
+
+                <div class="sl-settings-card__grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>App language</mat-label>
+                    <mat-select [value]="generalPrefs().appLanguage" (selectionChange)="setLanguage($event.value)">
+                      <mat-option value="English">English</mat-option>
+                      <mat-option value="Hindi">Hindi</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Distance unit</mat-label>
+                    <mat-select [value]="generalPrefs().distanceUnit" (selectionChange)="setDistanceUnit($event.value)">
+                      <mat-option value="km">Kilometers (km)</mat-option>
+                      <mat-option value="mi">Miles (mi)</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-slide-toggle
+                    [checked]="generalPrefs().compactMode"
+                    (change)="toggleGeneral('compactMode', $event)"
+                  >
+                    Compact layout
+                  </mat-slide-toggle>
+
+                  <mat-slide-toggle
+                    [checked]="generalPrefs().reduceMotion"
+                    (change)="toggleGeneral('reduceMotion', $event)"
+                  >
+                    Reduce motion
+                  </mat-slide-toggle>
+                </div>
+              </mat-card>
+
+              <mat-card class="sl-settings-note">
+                <div class="sl-settings-note__title">
+                  <mat-icon aria-hidden="true">tune</mat-icon>
+                  Tip
+                </div>
+                <div class="sl-settings-note__text">
+                  Compact mode is great on small screens; reduce motion helps if you prefer fewer animations.
+                </div>
+              </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+</div>
+

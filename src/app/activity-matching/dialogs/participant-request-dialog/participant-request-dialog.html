@@ -1,0 +1,40 @@
+<div class="prd">
+  <div mat-dialog-title class="prd-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">handshake</mat-icon>
+      Send request
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="prd-content" [formGroup]="form">
+    <div class="summary">
+      <div class="a">{{ data.activity.activityName }}</div>
+      <div class="b">
+        {{ data.activity.dateISO | date: 'EEE, MMM d' }} · {{ data.activity.timeFrom }} – {{ data.activity.timeTo }} ·
+        {{ data.activity.location }}
+      </div>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Message (optional)</mat-label>
+      <textarea
+        matInput
+        rows="3"
+        formControlName="message"
+        placeholder="Hi! I’m available — shall we meet near the entrance?"
+      ></textarea>
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions align="end" class="prd-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="send()">
+      <mat-icon aria-hidden="true">send</mat-icon>
+      Send
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,116 @@
+<div class="wrap">
+  <div class="head">
+    <div class="heroCopy">
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+    </div>
+
+    <button mat-button class="sl-create-btn" type="button" (click)="openCreateHelpRequest()">
+      <span>Create help request</span>
+      <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+    </button>
+  </div>
+
+  <div class="stats">
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k">
+          <mat-icon aria-hidden="true">inbox</mat-icon>
+          Open Requests
+        </div>
+        <div class="s">Residents currently looking for help nearby</div>
+        <div class="v">{{ openRequestsCount() }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k">
+          <mat-icon aria-hidden="true">task_alt</mat-icon>
+          Solved Today
+        </div>
+        <div class="s">Issues closed with community support today</div>
+        <div class="v">{{ solvedTodayCount() }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card stat emergency" [matBadge]="emergencyCount()" matBadgeColor="warn" matBadgePosition="above after" matBadgeHidden="false">
+      <mat-card-content>
+        <div class="k">
+          <mat-icon aria-hidden="true">emergency</mat-icon>
+          Emergency Requests
+        </div>
+        <div class="s">Urgent requests that may need faster response</div>
+        <div class="v">{{ emergencyCount() }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k">
+          <mat-icon aria-hidden="true">recommend</mat-icon>
+          Recommendations Shared
+        </div>
+        <div class="s">Trusted tips and contacts from neighbors</div>
+        <div class="v">{{ recommendationsSharedCount() }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <app-help-filter [value]="filters()" (valueChange)="setFilters($event)" />
+
+  <div class="boards">
+    <section class="board">
+      <div class="boardHead">
+        <div>
+          <div class="boardTitle">
+            <mat-icon aria-hidden="true">volunteer_activism</mat-icon>
+            Help request board
+          </div>
+          <div class="boardSub">See nearby requests and reply when you can help.</div>
+        </div>
+        <div class="boardMeta">{{ filteredHelp().length }} requests</div>
+      </div>
+
+      <div class="list">
+        @for (r of filteredHelp(); track r.id) {
+          <app-help-request-card
+            [req]="r"
+            (reply)="onReplyHelp($event)"
+            (save)="onSaveHelp($event)"
+            (markSolved)="onMarkSolved($event)"
+            (report)="onReportHelp($event)"
+          />
+        }
+
+        @if (filteredHelp().length === 0) {
+          <mat-card class="sl-card empty">
+            <mat-card-content>
+              <div class="emptyTitle">No help requests for these filters.</div>
+              <div class="emptySub">Try "Any" for urgency or status, or create a new request.</div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="boardHead">
+        <div>
+          <div class="boardTitle">
+            <mat-icon aria-hidden="true">tips_and_updates</mat-icon>
+            Recommendation board
+          </div>
+          <div class="boardSub">Browse useful suggestions, answers, and saved local contacts.</div>
+        </div>
+        <div class="boardMeta">{{ recommendations().length }} posts</div>
+      </div>
+
+      <div class="list">
+        @for (p of recommendations(); track p.id) {
+          <app-recommendation-card [post]="p" (reply)="onReplyRecommendation($event)" (save)="onSaveRecommendation($event)" (upvote)="onUpvoteRecommendation($event)" />
+        }
+      </div>
+    </section>
+  </div>
+</div>

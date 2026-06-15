@@ -1,0 +1,70 @@
+<mat-card class="sl-card am-card" [class.dense]="dense">
+  <div class="top">
+    <div class="ic" [matTooltip]="activity.activityType">
+      <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+    </div>
+    <div class="meta">
+      <div class="name-row">
+        <div class="name">{{ activity.activityName }}</div>
+        <mat-chip-set class="chips" aria-label="Status">
+          <mat-chip class="chip status" [class.open]="activity.status === 'Open'" [class.full]="isFull" [class.done]="activity.status === 'Completed'">
+            {{ isFull && activity.status !== 'Completed' ? 'Full' : activity.status }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+      <div class="sub">
+        <span class="when">
+          <mat-icon aria-hidden="true">event</mat-icon>
+          {{ activity.dateISO | date: 'EEE, MMM d' }} · {{ activity.timeFrom }} – {{ activity.timeTo }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">place</mat-icon> Location</div>
+      <div class="v">{{ activity.location }}</div>
+    </div>
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">near_me</mat-icon> Distance</div>
+      <div class="v">{{ activity.distanceLabel }}</div>
+    </div>
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">group</mat-icon> Looking for</div>
+      <div class="v">{{ activity.requiredParticipants }} Participant{{ activity.requiredParticipants === 1 ? '' : 's' }}</div>
+    </div>
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">how_to_reg</mat-icon> Joined</div>
+      <div class="v">{{ activity.joinedParticipants }}/{{ activity.requiredParticipants }}</div>
+    </div>
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">school</mat-icon> Skill</div>
+      <div class="v">{{ activity.skillLevel }}</div>
+    </div>
+    <div class="kv">
+      <div class="k"><mat-icon aria-hidden="true">public</mat-icon> Visibility</div>
+      <div class="v">{{ activity.visibilityRange }}</div>
+    </div>
+  </div>
+
+  <div class="by">
+    <div class="creator">
+      <span class="by-label">Created by</span>
+      <span class="by-name">{{ activity.createdBy.name }}</span>
+      @if (activity.createdBy.verified) {
+        <span class="verified" matTooltip="Verified resident">
+          <mat-icon aria-hidden="true">verified</mat-icon>
+          Verified
+        </span>
+      }
+    </div>
+    <div class="actions">
+      <button mat-raised-button color="primary" class="join" (click)="onJoin()" [disabled]="joinDisabled">
+        <mat-icon aria-hidden="true">handshake</mat-icon>
+        {{ joinLabel }}
+      </button>
+    </div>
+  </div>
+</mat-card>
+

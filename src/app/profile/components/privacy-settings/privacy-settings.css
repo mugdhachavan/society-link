@@ -1,0 +1,28 @@
+.sl-privacy {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.sl-section__title {
+  padding: 14px 14px 0 14px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.84);
+}
+
+.sl-section__subtitle {
+  padding: 4px 14px 10px 14px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+}
+
+.sl-privacy__grid {
+  padding: 6px 14px 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.sl-privacy__select {
+  padding: 0 14px 14px 14px;
+  width: calc(100% - 28px);
+}

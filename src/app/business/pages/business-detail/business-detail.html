@@ -1,0 +1,174 @@
+@if (business(); as b) {
+  <div class="wrap">
+    <div class="topbar">
+      <button mat-stroked-button type="button" (click)="back()">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        Back
+      </button>
+      <div class="crumb">Businesses / <strong>{{ b.name }}</strong></div>
+    </div>
+
+    <mat-card class="sl-card hero">
+      <div class="cover" [style.backgroundImage]="'url(' + b.coverImage + ')'"></div>
+      <div class="heroContent">
+        <div class="logo">{{ b.logoText }}</div>
+        <div class="heroMeta">
+          <div class="nameRow">
+            <div class="name">{{ b.name }}</div>
+            @if (b.verified) {
+              <div class="ver" matTooltip="Verified business">
+                <mat-icon aria-hidden="true">verified</mat-icon>
+                Verified
+              </div>
+            }
+          </div>
+          <div class="sub">{{ b.categoryLabel ?? b.category }}</div>
+          <div class="lines">
+            <span class="pill"><mat-icon aria-hidden="true">place</mat-icon> {{ b.address }}</span>
+            <span class="pill"><mat-icon aria-hidden="true">near_me</mat-icon> {{ b.distanceLabel }} · {{ (b.distanceKm ?? 0) | number: '1.1-1' }} km</span>
+            <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ b.hours.todayLabel }}</span>
+          </div>
+          <div class="rating">
+            <div class="stars" aria-label="Rating">
+              @for (s of stars(b.rating); track $index) {
+                <mat-icon aria-hidden="true">
+                  {{ s === 2 ? 'star' : s === 1 ? 'star_half' : 'star_outline' }}
+                </mat-icon>
+              }
+            </div>
+            <div class="score">{{ b.rating | number: '1.1-1' }}</div>
+            <div class="count">({{ b.reviewCount }} reviews)</div>
+            <div class="open" [class.ok]="b.hours.status==='Open'" [class.warn]="b.hours.status==='Closes soon'" [class.bad]="b.hours.status==='Closed'">
+              <span class="dot" aria-hidden="true"></span>
+              {{ b.hours.status }}
+            </div>
+          </div>
+        </div>
+
+        <div class="heroActions">
+          <button mat-raised-button color="primary" type="button" (click)="contactBusiness(b)">
+            <mat-icon aria-hidden="true">call</mat-icon>
+            Contact
+          </button>
+          <button mat-stroked-button type="button" (click)="directionsBusiness(b)">
+            <mat-icon aria-hidden="true">navigation</mat-icon>
+            Directions
+          </button>
+          <button mat-stroked-button type="button" (click)="toggleSave(b)">
+            <mat-icon aria-hidden="true">{{ b.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+            {{ b.saved ? 'Saved' : 'Save' }}
+          </button>
+        </div>
+      </div>
+    </mat-card>
+
+    <div class="layout">
+      <div class="main">
+        <mat-card class="sl-card sectionCard">
+          <mat-card-content>
+            <mat-tab-group>
+              <mat-tab label="Services">
+                <div class="pad">
+                  <div class="chips">
+                    @for (s of b.services; track s) {
+                      <span class="chip">
+                        <mat-icon aria-hidden="true">check_circle</mat-icon>
+                        {{ s }}
+                      </span>
+                    }
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab label="Offers">
+                <div class="pad">
+                  @if (b.offers.length === 0) {
+                    <div class="empty">No active offers right now.</div>
+                  } @else {
+                    <div class="stack">
+                      @for (o of b.offers; track o.id) {
+                        <app-business-offer-card [offer]="o" />
+                      }
+                    </div>
+                  }
+                </div>
+              </mat-tab>
+
+              <mat-tab label="Photos">
+                <div class="pad">
+                  <div class="photos">
+                    @for (p of b.photos; track p) {
+                      <div class="ph" [style.backgroundImage]="'url(' + p + ')'"></div>
+                    }
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab label="Reviews">
+                <div class="pad">
+                  <div class="stack">
+                    @for (r of b.reviews; track r.id) {
+                      <app-business-review-card [review]="r" />
+                    }
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <aside class="side">
+        <mat-card class="sl-card sideCard">
+          <mat-card-content>
+            <div class="st">Quick actions</div>
+            <div class="btns">
+              <button mat-raised-button color="primary" type="button" (click)="contactBusiness(b)">
+                <mat-icon aria-hidden="true">call</mat-icon>
+                Call now
+              </button>
+              <button mat-stroked-button type="button" (click)="directionsBusiness(b)">
+                <mat-icon aria-hidden="true">navigation</mat-icon>
+                Get directions
+              </button>
+              <button mat-stroked-button type="button" (click)="toggleSave(b)">
+                <mat-icon aria-hidden="true">{{ b.saved ? 'bookmark' : 'bookmark_add' }}</mat-icon>
+                Save
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="sl-card sideCard">
+          <mat-card-content>
+            <div class="st">Similar nearby</div>
+            @if (similar().length === 0) {
+              <div class="empty small">No similar businesses in mock data.</div>
+            } @else {
+              <div class="stack">
+                @for (s of similar(); track s.id) {
+                  <app-business-card
+                    [business]="s"
+                    (open)="openSimilar($event)"
+                    (save)="toggleSave($event)"
+                    (contact)="contactBusiness($event)"
+                    (directions)="directionsBusiness($event)"
+                  />
+                }
+              </div>
+            }
+          </mat-card-content>
+        </mat-card>
+      </aside>
+    </div>
+  </div>
+} @else {
+  <div class="wrap">
+    <mat-card class="sl-card nf">
+      <mat-card-content>
+        <div class="a">Business not found.</div>
+        <button mat-raised-button color="primary" type="button" (click)="back()">Back to listing</button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

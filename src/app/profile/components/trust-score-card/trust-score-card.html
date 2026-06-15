@@ -1,0 +1,41 @@
+<mat-card class="sl-trust">
+  <div class="sl-trust__top">
+    <div class="sl-trust__title">Trust score</div>
+    <div class="sl-trust__ring" [style.--p.%]="pct()">
+      <div class="sl-trust__ring-inner">
+        <div class="sl-trust__ring-num">{{ pct() }}</div>
+        <div class="sl-trust__ring-den">/ 100</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl-trust__label">{{ label }}</div>
+  <mat-progress-bar class="sl-trust__bar" mode="determinate" [value]="pct()" />
+
+  <div class="sl-trust__facts">
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">{{ breakdown.verifiedProfile ? 'verified' : 'gpp_bad' }}</mat-icon>
+      <span>Verified profile</span>
+    </div>
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">{{ breakdown.societyMembership ? 'home' : 'home_off' }}</mat-icon>
+      <span>Society membership</span>
+    </div>
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">thumb_up</mat-icon>
+      <span>{{ breakdown.helpfulResponses }} helpful replies</span>
+    </div>
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">check_circle</mat-icon>
+      <span>{{ breakdown.completedActivities }} activities completed</span>
+    </div>
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">shield</mat-icon>
+      <span>{{ breakdown.spamReports }} spam reports</span>
+    </div>
+    <div class="sl-trust__fact">
+      <mat-icon aria-hidden="true">emoji_events</mat-icon>
+      <span>{{ breakdown.positiveFeedback }} positive feedback</span>
+    </div>
+  </div>
+</mat-card>

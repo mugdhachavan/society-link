@@ -1,0 +1,115 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Business Profile</h1>
+      <div class="sub">Update your listing details (frontend-only demo).</div>
+    </div>
+    <button mat-raised-button color="primary" type="button" (click)="save()">
+      <mat-icon aria-hidden="true">save</mat-icon>
+      Save changes
+    </button>
+  </div>
+
+  <mat-card class="sl-card formCard">
+    <mat-card-content [formGroup]="form">
+      <div class="grid">
+        <mat-form-field appearance="outline" class="span2">
+          <mat-label>Business name</mat-label>
+          <input matInput formControlName="name" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category" required>
+            @for (c of categories; track c) {
+              <mat-option [value]="c">{{ c }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contact number</mat-label>
+          <input matInput formControlName="phone" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span2">
+          <mat-label>Description</mat-label>
+          <textarea matInput rows="3" formControlName="description" required></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span2">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span2">
+          <mat-label>Opening hours</mat-label>
+          <input matInput formControlName="openingHours" required placeholder="Open Today: 8 AM – 10 PM" />
+        </mat-form-field>
+
+        <div class="span2 services">
+          <div class="st">
+            <mat-icon aria-hidden="true">room_service</mat-icon>
+            Services
+          </div>
+          <div class="chips">
+            @for (s of services(); track s) {
+              <span class="chip">
+                {{ s }}
+                <button mat-icon-button type="button" (click)="removeService(s)" aria-label="Remove service">
+                  <mat-icon aria-hidden="true">close</mat-icon>
+                </button>
+              </span>
+            }
+          </div>
+          <div class="addRow">
+            <mat-form-field appearance="outline" class="add">
+              <mat-label>Add service</mat-label>
+              <input #svc matInput placeholder="e.g., Delivery" (keydown.enter)="$event.preventDefault(); addService(svc)" />
+            </mat-form-field>
+            <button mat-stroked-button type="button" (click)="addService(svc)">
+              <mat-icon aria-hidden="true">add</mat-icon>
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="span2 uploads">
+          <div class="u">
+            <div class="st">
+              <mat-icon aria-hidden="true">photo_library</mat-icon>
+              Photos upload UI
+            </div>
+            <input type="file" multiple (change)="onPhotosSelected($any($event.target).files)" />
+            <div class="list">
+              @for (p of photos(); track p) {
+                <div class="file"><mat-icon aria-hidden="true">image</mat-icon> {{ p }}</div>
+              }
+            </div>
+          </div>
+
+          <div class="u">
+            <div class="st">
+              <mat-icon aria-hidden="true">fact_check</mat-icon>
+              Verification document upload UI
+            </div>
+            <input type="file" multiple (change)="onDocsSelected($any($event.target).files)" />
+            <div class="list">
+              @for (d of verificationDocs(); track d) {
+                <div class="file"><mat-icon aria-hidden="true">description</mat-icon> {{ d }}</div>
+              }
+              @if (verificationDocs().length === 0) {
+                <div class="hint">Upload ID / business registration docs to request verification.</div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

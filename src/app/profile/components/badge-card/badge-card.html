@@ -1,0 +1,11 @@
+<mat-card class="sl-badges">
+  <div class="sl-badges__title">
+    <mat-icon aria-hidden="true">workspace_premium</mat-icon>
+    Badges
+  </div>
+
+  <mat-chip-set class="sl-badges__chips" aria-label="User badges">
+    <mat-chip class="sl-badges__chip" *ngFor="let b of badges">{{ b }}</mat-chip>
+  </mat-chip-set>
+</mat-card>
+

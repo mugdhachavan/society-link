@@ -1,0 +1,60 @@
+.sl-admin-ana {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.sl-admin-ana__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.sl-admin-ana__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sl-admin-chart-card {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px;
+}
+
+.sl-admin-chart-card--wide {
+  grid-column: 1 / -1;
+}
+
+.sl-admin-chart-card__title {
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.86);
+}
+
+.sl-admin-chart-card__ph {
+  margin-top: 10px;
+  height: 210px;
+  border-radius: 14px;
+  border: 1px dashed rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.02);
+  display: grid;
+  place-items: center;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 1100px) {
+  .sl-admin-ana__kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .sl-admin-ana__kpis {
+    grid-template-columns: 1fr;
+  }
+  .sl-admin-ana__charts {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,58 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="grid">
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">post_add</mat-icon> Create event</div>
+        </div>
+
+        <div class="form" [formGroup]="form">
+          <mat-form-field appearance="outline">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>When</mat-label>
+            <input matInput formControlName="when" placeholder="e.g. Sunday 7:00 AM" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Where</mat-label>
+            <input matInput formControlName="where" placeholder="e.g. Clubhouse" />
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="button" class="cta" (click)="create()">
+            <mat-icon aria-hidden="true">event</mat-icon>
+            Create event
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">inbox</mat-icon> Event list</div>
+        </div>
+
+        @if (upcoming().length === 0) {
+          <div class="empty">No events yet.</div>
+        } @else {
+          <div class="stack">
+            @for (e of upcoming(); track e.id) {
+              <div class="evt">
+                <div class="a">{{ e.title }}</div>
+                <div class="b">{{ e.when }} Â· {{ e.where }}</div>
+                <button mat-button type="button" class="rm" (click)="remove(e)">
+                  <mat-icon aria-hidden="true">delete</mat-icon>
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

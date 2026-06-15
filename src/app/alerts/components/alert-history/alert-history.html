@@ -1,0 +1,32 @@
+<mat-card class="sl-card hist">
+  <mat-card-content>
+    <div class="h">
+      <div>
+        <div class="t">
+          <mat-icon aria-hidden="true">history</mat-icon>
+          Alert history
+        </div>
+        <div class="sub">Resolved alerts and previous community incident updates.</div>
+      </div>
+      <div class="c">{{ resolved.length }}</div>
+    </div>
+
+    @if (resolved.length === 0) {
+      <div class="empty">No resolved alerts yet.</div>
+    } @else {
+      <div class="list">
+        @for (a of resolved; track a.id) {
+          <div class="row">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="meta">
+              <div class="a">{{ a.title }}</div>
+              <div class="b">
+                {{ a.category }} · {{ a.area }} · Resolved · {{ a.createdAt | date: 'MMM d, h:mm a' }}
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,242 @@
+<div class="sl-page">
+  <div class="sl-container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">
+          <mat-icon aria-hidden="true">near_me</mat-icon>
+          Hyperlocal community networking
+        </p>
+        <h1>Connect with your nearby community, societies, and local businesses</h1>
+        <p class="sub">
+          Find activity partners, ask for help, discover trusted vendors, join society
+          groups, and stay updated with local alerts.
+        </p>
+        <div class="hero-actions">
+          <a mat-raised-button color="primary" routerLink="/register">Get Started</a>
+          <a mat-stroked-button color="primary" routerLink="/explore">Explore Nearby</a>
+          <a mat-flat-button color="primary" routerLink="/register?role=business"
+            >Register Business</a
+          >
+        </div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <mat-icon aria-hidden="true">verified_user</mat-icon>
+            Verified profiles
+          </div>
+          <div class="trust-item">
+            <mat-icon aria-hidden="true">shield_lock</mat-icon>
+            Safety controls
+          </div>
+          <div class="trust-item">
+            <mat-icon aria-hidden="true">groups</mat-icon>
+            Society groups
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <mat-card class="sl-card preview">
+          <mat-card-header>
+            <mat-card-title>Today in your area</mat-card-title>
+            <mat-card-subtitle>Dummy preview</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="preview-list">
+              <div class="preview-row">
+                <mat-icon aria-hidden="true">campaign</mat-icon>
+                <div>
+                  <div class="row-title">Society Notice</div>
+                  <div class="row-sub">Water supply timing update</div>
+                </div>
+              </div>
+              <div class="preview-row">
+                <mat-icon aria-hidden="true">handyman</mat-icon>
+                <div>
+                  <div class="row-title">Trusted Vendor</div>
+                  <div class="row-sub">Electrician available nearby</div>
+                </div>
+              </div>
+              <div class="preview-row">
+                <mat-icon aria-hidden="true">sports_soccer</mat-icon>
+                <div>
+                  <div class="row-title">Activity</div>
+                  <div class="row-sub">Evening badminton at 7 PM</div>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <a mat-button color="primary" routerLink="/login">Sign in</a>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Features that feel local</h2>
+        <p>Designed for quick, trustworthy interactions within your neighbourhood.</p>
+      </div>
+      <div class="grid-3">
+        <mat-card class="sl-card">
+          <mat-card-content>
+            <div class="card-icon"><mat-icon>help</mat-icon></div>
+            <h3>Ask &amp; help</h3>
+            <p>Get recommendations, borrow items, and solve daily tasks faster.</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="sl-card">
+          <mat-card-content>
+            <div class="card-icon"><mat-icon>store</mat-icon></div>
+            <h3>Discover vendors</h3>
+            <p>Find trusted local businesses with offers and verified feedback.</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="sl-card">
+          <mat-card-content>
+            <div class="card-icon"><mat-icon>notifications_active</mat-icon></div>
+            <h3>Local alerts</h3>
+            <p>Stay updated with society notices, safety alerts, and local events.</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Choose your role</h2>
+        <p>Start with what you are today. You can always switch later.</p>
+      </div>
+      <div class="grid-3">
+        <mat-card class="sl-card role">
+          <mat-card-content>
+            <mat-icon class="role-ic">home</mat-icon>
+            <h3>Resident</h3>
+            <p>Join groups, find activity partners, and stay connected to neighbours.</p>
+            <a mat-stroked-button color="primary" routerLink="/register">Join as Resident</a>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="sl-card role">
+          <mat-card-content>
+            <mat-icon class="role-ic">storefront</mat-icon>
+            <h3>Business Owner</h3>
+            <p>Showcase services, run local offers, and build repeat customers.</p>
+            <a
+              mat-stroked-button
+              color="primary"
+              routerLink="/register"
+              [queryParams]="{ role: 'business' }"
+              >Register Business</a
+            >
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="sl-card role">
+          <mat-card-content>
+            <mat-icon class="role-ic">shield</mat-icon>
+            <h3>Society Admin</h3>
+            <p>Verify residents, publish notices, and manage community updates.</p>
+            <a
+              mat-stroked-button
+              color="primary"
+              routerLink="/register"
+              [queryParams]="{ role: 'admin' }"
+              >Admin Onboard</a
+            >
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+
+    <section class="section split">
+      <mat-card class="sl-card split-card">
+        <mat-card-content>
+          <div class="split-ic"><mat-icon>store</mat-icon></div>
+          <h3>Local business section</h3>
+          <p>
+            Promote offers to nearby residents, collect trust signals, and respond to
+            enquiries quickly.
+          </p>
+          <div class="split-actions">
+            <a mat-raised-button color="primary" routerLink="/register" [queryParams]="{ role: 'business' }"
+              >Get Business Profile</a
+            >
+            <a mat-button color="primary" routerLink="/explore">See nearby vendors</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="sl-card split-card">
+        <mat-card-content>
+          <div class="split-ic"><mat-icon>apartment</mat-icon></div>
+          <h3>Society management</h3>
+          <p>
+            One place for announcements, approvals, community polls, and resident
+            onboarding.
+          </p>
+          <div class="split-actions">
+            <a mat-raised-button color="primary" routerLink="/register" [queryParams]="{ role: 'admin' }"
+              >Manage a Society</a
+            >
+            <a mat-button color="primary" routerLink="/onboarding">See onboarding</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <section class="section safety">
+      <mat-card class="sl-card safety-card">
+        <mat-card-content>
+          <div class="safety-head">
+            <div>
+              <h2>Safety and trust controls</h2>
+              <p>
+                Privacy settings, verified messaging, and women-only activity visibility
+                options.
+              </p>
+            </div>
+            <a mat-stroked-button color="primary" routerLink="/onboarding"
+              >View privacy settings</a
+            >
+          </div>
+          <div class="safety-grid">
+            <div class="safety-item">
+              <mat-icon aria-hidden="true">pin_drop</mat-icon>
+              <div>
+                <div class="row-title">Hide exact address</div>
+                <div class="row-sub">Share only what you’re comfortable with.</div>
+              </div>
+            </div>
+            <div class="safety-item">
+              <mat-icon aria-hidden="true">mark_chat_read</mat-icon>
+              <div>
+                <div class="row-title">Verified-only messaging</div>
+                <div class="row-sub">Reduce spam and stay in control.</div>
+              </div>
+            </div>
+            <div class="safety-item">
+              <mat-icon aria-hidden="true">phone_disabled</mat-icon>
+              <div>
+                <div class="row-title">No phone number exposure</div>
+                <div class="row-sub">Chat without revealing contact details.</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <section class="cta">
+      <mat-card class="sl-card cta-card">
+        <mat-card-content>
+          <h2>Ready to meet your nearby community?</h2>
+          <p>Create your profile in minutes. No backend integration required yet.</p>
+          <div class="hero-actions">
+            <a mat-raised-button color="primary" routerLink="/register">Get Started</a>
+            <a mat-stroked-button color="primary" routerLink="/login">I already have an account</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  </div>
+</div>
+

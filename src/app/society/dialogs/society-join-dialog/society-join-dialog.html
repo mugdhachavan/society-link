@@ -1,0 +1,76 @@
+<div class="sjd">
+  <div mat-dialog-title class="sjd-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+      Join society
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="sjd-content" [formGroup]="form">
+    <div class="msg">
+      <mat-icon aria-hidden="true">verified_user</mat-icon>
+      <div>
+        <div class="a">Your request will be reviewed by the society admin.</div>
+        <div class="b">This is a frontend-only flow — no real verification happens yet.</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Society name</mat-label>
+        <input matInput formControlName="societyName" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Invite code</mat-label>
+        <input matInput formControlName="inviteCode" placeholder="Optional" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Flat number</mat-label>
+        <input matInput formControlName="flatNumber" required placeholder="e.g., B-1204" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tower / building (optional)</mat-label>
+        <input matInput formControlName="tower" placeholder="e.g., B" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Resident name</mat-label>
+        <input matInput formControlName="residentName" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Mobile number</mat-label>
+        <input matInput formControlName="mobile" required placeholder="+91 9xxxx xxxxx" />
+      </mat-form-field>
+
+      <div class="span2 upload">
+        <div class="ul">
+          <mat-icon aria-hidden="true">upload_file</mat-icon>
+          Upload proof (optional)
+        </div>
+        <input type="file" (change)="onProofSelected($any($event.target).files)" />
+        @if (form.value.proofFileName) {
+          <div class="file">
+            <mat-icon aria-hidden="true">description</mat-icon>
+            {{ form.value.proofFileName }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="sjd-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submit()">
+      <mat-icon aria-hidden="true">send</mat-icon>
+      Submit request
+    </button>
+  </div>
+</div>
+

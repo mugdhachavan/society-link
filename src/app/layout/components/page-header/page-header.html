@@ -1,0 +1,14 @@
+<div class="ph">
+  @if (icon) {
+    <div class="ph-ic">
+      <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+    </div>
+  }
+  <div>
+    <div class="ph-title">{{ title }}</div>
+    @if (subtitle) {
+      <div class="ph-sub">{{ subtitle }}</div>
+    }
+  </div>
+</div>
+

@@ -1,0 +1,34 @@
+<mat-card class="sl-card cal">
+  <mat-card-content>
+    <div class="h">
+      <div class="t">
+        <mat-icon aria-hidden="true">calendar_month</mat-icon>
+        Calendar
+      </div>
+      <span class="hint" matTooltip="Placeholder UI">Coming soon</span>
+    </div>
+
+    <div class="box">
+      <div class="big">
+        <mat-icon aria-hidden="true">event</mat-icon>
+        Calendar view placeholder
+      </div>
+      <div class="sub">Quickly browse events by date (future enhancement).</div>
+    </div>
+
+    @if (highlighted.length) {
+      <div class="mini">
+        <div class="mt">Highlighted</div>
+        <div class="list">
+          @for (e of highlighted.slice(0, 3); track e.id) {
+            <div class="row">
+              <mat-icon aria-hidden="true">star</mat-icon>
+              <div class="txt">{{ e.title }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>
+

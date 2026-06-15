@@ -1,0 +1,25 @@
+<div class="sl-input">
+  <button mat-icon-button type="button" matTooltip="Emoji (mock)" aria-label="Emoji">
+    <mat-icon>sentiment_satisfied_alt</mat-icon>
+  </button>
+
+  <button mat-icon-button type="button" matTooltip="Attach (mock)" aria-label="Attach file">
+    <mat-icon>attach_file</mat-icon>
+  </button>
+
+  <mat-form-field class="sl-input__field" appearance="outline">
+    <input
+      matInput
+      placeholder="Type a message"
+      [value]="text()"
+      (input)="setText($any($event.target).value)"
+      (keydown.enter)="submit()"
+      aria-label="Message input"
+    />
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="button" (click)="submit()" [disabled]="!text().trim()">
+    <mat-icon>send</mat-icon>
+    Send
+  </button>
+</div>

@@ -1,0 +1,189 @@
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  height: 64px;
+  padding: 0 18px;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sl-border);
+  color: var(--sl-text);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+/* If any parent creates a stacking context, keep header crisp */
+.hdr {
+  isolation: isolate;
+}
+
+.menu {
+  color: var(--sl-muted);
+  margin-right: auto;
+}
+
+.hdr {
+  /* Layout is handled by Material's internal toolbar row */
+}
+
+/* Avoid forcing flex on projected nodes; Material may wrap content */
+
+.hdr :is(.mat-toolbar-row, .mat-mdc-toolbar-row) {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.acts {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.create {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1d74f2, #0e60e6);
+  box-shadow: 0 10px 22px rgba(30, 136, 229, 0.28);
+}
+
+.create :is(.createMain, .createMore) {
+  color: #fff;
+}
+
+.hdr .create mat-icon {
+  color: #fff;
+}
+
+.createMain {
+  padding: 0 14px 0 12px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.createMain mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.createMore {
+  height: 40px;
+  width: 40px;
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.createMore mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.create :is(.createMain, .createMore):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.create :is(.createMain, .createMore):active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.create.compact .createMain {
+  padding-inline: 10px;
+}
+
+.hdr :is(button, a) mat-icon {
+  color: var(--sl-text);
+}
+
+/* Ensure header actions remain visible above material defaults */
+.hdr button[mat-icon-button],
+.hdr button[mat-button] {
+  color: var(--sl-text);
+}
+
+.hdr .mat-mdc-icon-button {
+  --mdc-icon-button-icon-color: var(--sl-text);
+  --mdc-icon-button-disabled-icon-color: color-mix(
+    in srgb,
+    var(--sl-text) 45%,
+    transparent
+  );
+}
+
+.profile {
+  font-weight: 800;
+  padding-inline: 10px;
+  min-width: auto;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.profile .avatarIc {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--sl-bg) 70%, white);
+  border: 1px solid color-mix(in srgb, var(--sl-border) 70%, white);
+}
+
+.profile .dd {
+  opacity: 0.75;
+  transition: transform 120ms ease;
+}
+
+.profile.open .dd {
+  transform: rotate(180deg);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hdr {
+    padding: 0 10px;
+    /* Let the overlay sidenav/backdrop cover the header when opened */
+    z-index: 2;
+  }
+
+  .hdr :is(.mat-toolbar-row, .mat-mdc-toolbar-row) {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .hdr {
+    padding-right: 10px;
+    padding-left: 12px;
+  }
+
+  .hdr :is(.mat-toolbar-row, .mat-mdc-toolbar-row) {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .profile .label {
+    display: none;
+  }
+
+  /* keep action buttons visible */
+}

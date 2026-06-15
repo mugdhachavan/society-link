@@ -1,0 +1,48 @@
+<mat-card class="sl-card poll" [class.voted]="!!poll.viewerVotedOptionId" [class.expired]="isExpired()">
+  <mat-card-content>
+    <div class="top">
+      <div class="t">
+        <mat-icon aria-hidden="true">poll</mat-icon>
+        Poll
+      </div>
+      <div class="meta">
+        <span class="pill" matTooltip="Expiry date">
+          <mat-icon aria-hidden="true">event</mat-icon>
+          Expires {{ poll.expiresAt | date: 'MMM d' }}
+        </span>
+        <span class="pill" matTooltip="Total votes">
+          <mat-icon aria-hidden="true">how_to_vote</mat-icon>
+          {{ totalVotes() }} votes
+        </span>
+      </div>
+    </div>
+
+    <div class="q">{{ poll.question }}</div>
+
+    <div class="opts">
+      @for (o of poll.options; track o.id) {
+        <div class="opt">
+          <div class="row">
+            <div class="lbl">
+              {{ o.label }}
+              @if (poll.viewerVotedOptionId === o.id) {
+                <span class="you" matTooltip="Your vote">
+                  <mat-icon aria-hidden="true">check_circle</mat-icon>
+                  You
+                </span>
+              }
+            </div>
+            <div class="right">
+              <span class="pct">{{ pct(o.votes) | percent: '1.0-0' }}</span>
+              <button mat-stroked-button type="button" (click)="voteFor(o.id)" [disabled]="!!poll.viewerVotedOptionId || isExpired()">
+                Vote
+              </button>
+            </div>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="pct(o.votes) * 100"></mat-progress-bar>
+        </div>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
+

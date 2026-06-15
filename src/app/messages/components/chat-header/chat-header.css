@@ -1,0 +1,85 @@
+.sl-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.sl-chat-header__back {
+  display: none;
+}
+
+.sl-chat-header__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sl-chat-header__title-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sl-chat-header__title {
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.84);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sl-chat-header__status {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.sl-chat-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.sl-type-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: rgba(0, 0, 0, 0.72);
+  background: rgba(0,  0, 0, 0.02);
+  flex: none;
+}
+
+.sl-type-badge[data-type='Marketplace'] {
+  border-color: rgba(124, 58, 237, 0.26);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.sl-type-badge[data-type='Business'] {
+  border-color: rgba(15, 118, 110, 0.26);
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.sl-type-badge[data-type='Activity'] {
+  border-color: rgba(37, 99, 235, 0.26);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.sl-type-badge[data-type='Society'] {
+  border-color: rgba(180, 83, 9, 0.26);
+  background: rgba(180, 83, 9, 0.08);
+}
+
+@media (max-width: 720px) {
+  .sl-chat-header__back {
+    display: inline-flex;
+  }
+
+  .sl-chat-header__actions button[mat-stroked-button] {
+    display: none;
+  }
+}
+

@@ -1,0 +1,42 @@
+.sl-admin-table {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sl-admin-table__head {
+  padding: 14px 14px 0 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sl-admin-table__title {
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.86);
+}
+
+.sl-admin-table__subtitle {
+  margin-top: 2px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+}
+
+.sl-admin-table__tools {
+  padding: 12px 14px 0 14px;
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 10px;
+  align-items: center;
+}
+
+.sl-admin-table__content {
+  padding: 10px 14px 14px 14px;
+}
+
+@media (max-width: 720px) {
+  .sl-admin-table__tools {
+    grid-template-columns: 1fr;
+  }
+}
+

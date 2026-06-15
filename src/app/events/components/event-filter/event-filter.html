@@ -1,0 +1,34 @@
+<mat-card class="sl-card ef-card">
+  <div class="ef-head">
+    <div class="title">
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      Filters
+    </div>
+    <button mat-button type="button" (click)="reset()">
+      <mat-icon aria-hidden="true">restart_alt</mat-icon>
+      Reset
+    </button>
+  </div>
+
+  <div class="ef-grid" [formGroup]="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        @for (c of categories; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="dp" formControlName="date" placeholder="Any date" />
+      <button mat-icon-button matSuffix type="button" (click)="clearDate()" aria-label="Clear date">
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+      <mat-datepicker-toggle matSuffix [for]="dp" />
+      <mat-datepicker #dp />
+    </mat-form-field>
+  </div>
+</mat-card>
+

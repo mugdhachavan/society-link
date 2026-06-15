@@ -1,0 +1,91 @@
+<div class="wrap">
+  <div class="head">
+    <div class="heroCopy">
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+      <div class="heroStats">
+        <div class="statPill">
+          <span class="statValue">{{ active().length }}</span>
+          <span class="statLabel">Active</span>
+        </div>
+        <div class="statPill">
+          <span class="statValue">{{ resolved().length }}</span>
+          <span class="statLabel">Resolved</span>
+        </div>
+        <div class="statPill emergency">
+          <span class="statValue">{{ emergencyActiveCount() }}</span>
+          <span class="statLabel">Emergency</span>
+        </div>
+      </div>
+    </div>
+
+    <button mat-button class="sl-create-btn emergencyCta" type="button" (click)="openCreateAlert()">
+      <span>Create alert</span>
+      <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+    </button>
+  </div>
+
+  @if (emergencyActiveCount() > 0) {
+    <mat-card class="sl-card emergencyBanner">
+      <mat-card-content class="ebc">
+        <div class="ic"><mat-icon aria-hidden="true">sos</mat-icon></div>
+        <div class="txt">
+          <div class="a">Emergency alerts active</div>
+          <div class="b">Please check emergency cards first and follow society or security instructions.</div>
+        </div>
+        <div class="count">{{ emergencyActiveCount() }}</div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <app-alert-filter [value]="filters()" [areas]="areasWithAll()" (valueChange)="setFilters($event)" />
+
+  <mat-card class="sl-card tabsShell">
+    <mat-tab-group>
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span class="tabLabel">Active alerts</span>
+          <span class="tabCount">{{ active().length }}</span>
+        </ng-template>
+
+        <div class="tabPane">
+          <div class="sectionHead">
+            <div>
+              <div class="t">
+                <mat-icon aria-hidden="true">warning</mat-icon>
+                Active alerts
+              </div>
+              <div class="sectionSub">Current incidents and community alerts that still need attention.</div>
+            </div>
+            <div class="c">{{ active().length }}</div>
+          </div>
+
+          <div class="list">
+            @for (a of active(); track a.id) {
+              <app-alert-card [alert]="a" (resolve)="resolve($event)" (report)="report($event)" />
+            }
+            @if (active().length === 0) {
+              <mat-card class="sl-card empty">
+                <mat-card-content>
+                  <div class="ea">No active alerts with selected filters.</div>
+                  <div class="eb">Try "Any" for severity or status, or switch the selected area.</div>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span class="tabLabel">Alert history</span>
+          <span class="tabCount">{{ resolved().length }}</span>
+        </ng-template>
+
+        <div class="tabPane">
+          <app-alert-history [resolved]="resolved()" />
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>

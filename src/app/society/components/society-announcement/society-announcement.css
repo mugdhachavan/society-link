@@ -1,0 +1,75 @@
+.ann {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.ann.pinned {
+  border-color: rgba(30, 136, 229, 0.22);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.ann mat-card-content {
+  padding: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.t {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 1100;
+  letter-spacing: -0.01em;
+}
+
+.t mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.chip {
+  height: 26px;
+  border-radius: 999px;
+  font-weight: 1000;
+  background: rgba(30, 136, 229, 0.12);
+  border: 1px solid rgba(30, 136, 229, 0.18);
+}
+
+.body {
+  margin-top: 8px;
+  color: color-mix(in srgb, var(--sl-muted) 45%, var(--sl-text));
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+.meta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--sl-muted);
+  font-weight: 800;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.pill mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  opacity: 0.8;
+}

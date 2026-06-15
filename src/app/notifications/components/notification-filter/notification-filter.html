@@ -1,0 +1,25 @@
+<mat-tab-group
+  class="sl-notif-tabs"
+  [selectedIndex]="selectedIndex()"
+  (selectedIndexChange)="onIndexChange($event)"
+  mat-stretch-tabs="false"
+  animationDuration="0ms"
+>
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <span class="sl-tab">
+        <span>All</span>
+        <span class="sl-tab__badge" *ngIf="unreadCount > 0" [matBadge]="unreadCount" matBadgeColor="warn"></span>
+      </span>
+    </ng-template>
+  </mat-tab>
+
+  <mat-tab label="Unread"></mat-tab>
+  <mat-tab label="Alerts"></mat-tab>
+  <mat-tab label="Activity"></mat-tab>
+  <mat-tab label="Society"></mat-tab>
+  <mat-tab label="Business"></mat-tab>
+  <mat-tab label="Marketplace"></mat-tab>
+  <mat-tab label="Recommendations"></mat-tab>
+</mat-tab-group>
+

@@ -1,0 +1,158 @@
+<div class="sl-page">
+  <div class="sl-container sl-auth-layout">
+    <aside class="sl-auth-aside">
+      <h1>Create your account</h1>
+      <p>
+        Start with the basics. You’ll choose role, verify OTP, and complete your
+        profile in the next steps.
+      </p>
+      <div class="aside-badges">
+        <div class="badge">
+          <mat-icon aria-hidden="true">lock</mat-icon>
+          Privacy-first onboarding
+        </div>
+        <div class="badge">
+          <mat-icon aria-hidden="true">verified_user</mat-icon>
+          Verified messaging options
+        </div>
+        <div class="badge">
+          <mat-icon aria-hidden="true">location_on</mat-icon>
+          Works best with location access
+        </div>
+      </div>
+    </aside>
+
+    <div class="sl-auth-form">
+      <mat-card class="sl-card">
+        <mat-card-header>
+          <mat-card-title>Register</mat-card-title>
+          <mat-card-subtitle>Frontend-only demo flow</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form class="sl-form-grid" [formGroup]="form" (ngSubmit)="submit()">
+            <mat-form-field appearance="outline">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="fullName" autocomplete="name" />
+              @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+                <mat-error>Required</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="sl-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Mobile Number</mat-label>
+                <input matInput formControlName="mobile" inputmode="numeric" />
+                @if (form.controls.mobile.touched && form.controls.mobile.invalid) {
+                  <mat-error>Enter a 10-digit mobile number</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" autocomplete="email" />
+                @if (form.controls.email.touched && form.controls.email.invalid) {
+                  <mat-error>Enter a valid email</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <div class="sl-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input
+                  matInput
+                  [type]="hidePassword ? 'password' : 'text'"
+                  formControlName="password"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  mat-icon-button
+                  matSuffix
+                  (click)="hidePassword = !hidePassword"
+                  [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'"
+                >
+                  <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                @if (form.controls.password.touched && form.controls.password.invalid) {
+                  <mat-error>Minimum 6 characters</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Confirm Password</mat-label>
+                <input
+                  matInput
+                  [type]="hideConfirmPassword ? 'password' : 'text'"
+                  formControlName="confirmPassword"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  mat-icon-button
+                  matSuffix
+                  (click)="hideConfirmPassword = !hideConfirmPassword"
+                  [attr.aria-label]="hideConfirmPassword ? 'Show password' : 'Hide password'"
+                >
+                  <mat-icon>{{
+                    hideConfirmPassword ? 'visibility_off' : 'visibility'
+                  }}</mat-icon>
+                </button>
+                @if (
+                  form.controls.confirmPassword.touched &&
+                  form.controls.confirmPassword.hasError('mismatch')
+                ) {
+                  <mat-error>Passwords do not match</mat-error>
+                } @else if (
+                  form.controls.confirmPassword.touched &&
+                  form.controls.confirmPassword.invalid
+                ) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <div class="sl-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Role Selection</mat-label>
+                <mat-select formControlName="role">
+                  <mat-option value="Resident">Resident / Normal User</mat-option>
+                  <mat-option value="Business Owner">Local Business Owner</mat-option>
+                  <mat-option value="Society Admin">Society Admin</mat-option>
+                </mat-select>
+                @if (form.controls.role.touched && form.controls.role.invalid) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Area / Location</mat-label>
+                <input matInput formControlName="area" />
+                @if (form.controls.area.touched && form.controls.area.invalid) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <mat-checkbox formControlName="acceptTerms">
+              I agree to the Terms &amp; Privacy policy
+            </mat-checkbox>
+            @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
+              <div class="terms-error">You must accept the terms to continue.</div>
+            }
+
+            <button class="sl-full" mat-raised-button color="primary" type="submit">
+              Register
+            </button>
+
+            <div class="footer">
+              <span>Already have an account?</span>
+              <a routerLink="/login">Login</a>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-messages" [class.is-chat-open]="isChatOpen()">
+  <div class="sl-pane sl-pane--list">
+    <app-conversation-list
+      [conversations]="conversations()"
+      [selectedId]="selectedId()"
+      (selectConversation)="openConversation($event)"
+    />
+  </div>
+
+  <div class="sl-pane sl-pane--chat">
+    <ng-container *ngIf="selected() as c; else empty">
+      <app-chat-window
+        [conversation]="c"
+        (back)="closeConversation()"
+        (send)="sendMessage($event)"
+        (block)="blockSelected()"
+        (report)="reportSelected()"
+      />
+    </ng-container>
+
+    <ng-template #empty>
+      <mat-card class="sl-empty">
+        <mat-icon class="sl-empty__icon">forum</mat-icon>
+        <div class="sl-empty__title">Select a conversation</div>
+        <div class="sl-empty__subtitle">Your messages will appear here.</div>
+      </mat-card>
+    </ng-template>
+  </div>
+</div>
+

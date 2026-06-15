@@ -1,0 +1,37 @@
+<mat-card class="sl-admin-table">
+  <div class="sl-admin-table__head" *ngIf="title || subtitle || actionsLabel">
+    <div class="sl-admin-table__titles">
+      <div class="sl-admin-table__title" *ngIf="title">{{ title }}</div>
+      <div class="sl-admin-table__subtitle" *ngIf="subtitle">{{ subtitle }}</div>
+    </div>
+    <button mat-flat-button color="primary" type="button" *ngIf="actionsLabel" (click)="primaryAction.emit()">
+      <mat-icon>add</mat-icon>
+      {{ actionsLabel }}
+    </button>
+  </div>
+
+  <div class="sl-admin-table__tools">
+    <mat-form-field class="sl-admin-table__search" appearance="outline">
+      <mat-label>{{ searchPlaceholder }}</mat-label>
+      <input
+        matInput
+        [value]="searchValue"
+        (input)="searchValueChange.emit($any($event.target).value)"
+        aria-label="Search"
+      />
+      <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field class="sl-admin-table__filter" appearance="outline" *ngIf="filterOptions.length > 0">
+      <mat-label>{{ filterLabel || 'Filter' }}</mat-label>
+      <mat-select [value]="filterValue" (selectionChange)="filterValueChange.emit($event.value)">
+        <mat-option *ngFor="let o of filterOptions" [value]="o.value">{{ o.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="sl-admin-table__content">
+    <ng-content />
+  </div>
+</mat-card>
+

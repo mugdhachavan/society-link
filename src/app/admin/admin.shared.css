@@ -1,0 +1,65 @@
+.sl-admin-table-wrap {
+  width: 100%;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sl-admin-mat-table {
+  min-width: 980px;
+  width: 100%;
+  background: #fff;
+}
+
+.sl-status-chip {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sl-status-chip[data-status='Active'],
+.sl-status-chip[data-status='Approved'],
+.sl-status-chip[data-status='Resolved'] {
+  border-color: rgba(34, 197, 94, 0.26);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.sl-status-chip[data-status='Pending'],
+.sl-status-chip[data-status='Open'] {
+  border-color: rgba(245, 158, 11, 0.26);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.sl-status-chip[data-status='Rejected'],
+.sl-status-chip[data-status='Dismissed'],
+.sl-status-chip[data-status='Blocked'] {
+  border-color: rgba(220, 38, 38, 0.26);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.sl-admin-mobile {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .sl-admin-table-wrap {
+    display: none;
+  }
+
+  .sl-admin-mobile {
+    display: grid;
+    gap: 10px;
+  }
+
+  .sl-admin-mobile mat-card {
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+

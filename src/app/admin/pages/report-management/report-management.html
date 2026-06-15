@@ -1,0 +1,108 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<app-admin-table
+  title="Reports"
+  subtitle="Resolve or dismiss reported content"
+  searchPlaceholder="Search reports"
+  [searchValue]="search()"
+  (searchValueChange)="setSearch($event)"
+  filterLabel="Status"
+  [filterValue]="statusFilter()"
+  [filterOptions]="[
+    { label: 'All statuses', value: null },
+    { label: 'Open', value: 'Open' },
+    { label: 'Resolved', value: 'Resolved' },
+    { label: 'Dismissed', value: 'Dismissed' }
+  ]"
+  (filterValueChange)="setStatus($event)"
+>
+  <div class="sl-admin-table-wrap">
+    <table mat-table class="sl-admin-mat-table" [dataSource]="dataSource" matSort>
+      <ng-container matColumnDef="reportType">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Report Type</th>
+        <td mat-cell *matCellDef="let r">{{ r.reportType }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="reportedBy">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Reported By</th>
+        <td mat-cell *matCellDef="let r">{{ r.reportedBy }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="target">
+        <th mat-header-cell *matHeaderCellDef>Reported User/Post</th>
+        <td mat-cell *matCellDef="let r">
+          <div class="sl-target">{{ r.target }}</div>
+          <div class="sl-reason">{{ r.reason }}</div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="priority">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Priority</th>
+        <td mat-cell *matCellDef="let r">
+          <span class="sl-status-chip" [attr.data-status]="r.priority === 'High' ? 'Blocked' : r.priority === 'Medium' ? 'Pending' : 'Active'">
+            {{ r.priority }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+        <td mat-cell *matCellDef="let r">{{ r.createdAt | date: 'short' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let r"><span class="sl-status-chip" [attr.data-status]="r.status">{{ r.status }}</span></td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let r">
+          <button mat-icon-button type="button" [matMenuTriggerFor]="menu" aria-label="Actions">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item type="button" (click)="review(r)">
+              <mat-icon>visibility</mat-icon>
+              <span>Review</span>
+            </button>
+            <button mat-menu-item type="button" (click)="resolve(r)" [disabled]="r.status !== 'Open'">
+              <mat-icon>task_alt</mat-icon>
+              <span>Resolve</span>
+            </button>
+            <button mat-menu-item type="button" (click)="dismiss(r)" [disabled]="r.status !== 'Open'">
+              <mat-icon>do_not_disturb_on</mat-icon>
+              <span>Dismiss</span>
+            </button>
+            <button mat-menu-item type="button" (click)="blockUser(r)">
+              <mat-icon>block</mat-icon>
+              <span>Block user</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+
+  <div class="sl-admin-mobile">
+    <mat-card *ngFor="let r of dataSource.filteredData">
+      <div class="sl-card-top">
+        <div class="sl-card-name">{{ r.reportType }}</div>
+        <span class="sl-status-chip" [attr.data-status]="r.status">{{ r.status }}</span>
+      </div>
+      <div class="sl-card-sub">{{ r.target }}</div>
+      <div class="sl-card-meta">{{ r.reportedBy }} · {{ r.priority }} · {{ r.createdAt | date: 'short' }}</div>
+      <div class="sl-card-actions">
+        <button mat-stroked-button type="button" (click)="review(r)">Review</button>
+        <button mat-stroked-button type="button" (click)="resolve(r)" [disabled]="r.status !== 'Open'">Resolve</button>
+        <button mat-stroked-button color="warn" type="button" (click)="dismiss(r)" [disabled]="r.status !== 'Open'">Dismiss</button>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons />
+</app-admin-table>
+

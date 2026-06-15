@@ -1,0 +1,64 @@
+.alf-card {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 14px 14px 10px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.alf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.title mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.alf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+:host ::ng-deep .alf-card .mat-mdc-text-field-wrapper {
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.72);
+}
+
+:host ::ng-deep .alf-card .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .alf-card .mdc-notched-outline__leading,
+:host ::ng-deep .alf-card .mdc-notched-outline__notch,
+:host ::ng-deep .alf-card .mdc-notched-outline__trailing {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+:host ::ng-deep .alf-card .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.08);
+}
+
+@media (max-width: 600px) {
+  .alf-grid {
+    grid-template-columns: 1fr;
+  }
+}

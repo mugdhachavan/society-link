@@ -1,0 +1,66 @@
+.sl-edit {
+  padding: 16px;
+  width: min(860px, 92vw);
+}
+
+.sl-edit__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.86);
+  margin-bottom: 12px;
+}
+
+.sl-edit__avatar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0 14px 0;
+}
+
+.sl-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  flex: none;
+}
+
+.sl-edit__avatar-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.sl-edit__hint {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.sl-edit__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sl-edit__span {
+  grid-column: 1 / -1;
+}
+
+.sl-edit__actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .sl-edit__grid {
+    grid-template-columns: 1fr;
+  }
+}
+

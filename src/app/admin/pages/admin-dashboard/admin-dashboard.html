@@ -1,0 +1,90 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-admin-dash">
+  <div class="sl-admin-dash__stats">
+    <app-admin-stat-card label="Total Users" [value]="stats().totalUsers" icon="group" />
+    <app-admin-stat-card label="Total Businesses" [value]="stats().totalBusinesses" icon="storefront" />
+    <app-admin-stat-card label="Total Societies" [value]="stats().totalSocieties" icon="apartment" />
+    <app-admin-stat-card
+      label="Pending Verifications"
+      [value]="stats().pendingVerifications"
+      icon="verified"
+      tone="warn"
+      [hint]="pendingTotal() + ' in queue widgets'"
+    />
+    <app-admin-stat-card label="Reported Posts" [value]="stats().reportedPosts" icon="flag" tone="warn" />
+    <app-admin-stat-card label="Active Alerts" [value]="stats().activeAlerts" icon="crisis_alert" tone="bad" />
+    <app-admin-stat-card label="Blocked Users" [value]="stats().blockedUsers" icon="block" tone="bad" />
+    <app-admin-stat-card label="Platform Engagement" [value]="stats().platformEngagement + '%'" icon="insights" tone="good" />
+  </div>
+
+  <div class="sl-admin-dash__grid">
+    <mat-card class="sl-admin-panel">
+      <div class="sl-admin-panel__title">Recent reports</div>
+      <div class="sl-admin-list">
+        <div class="sl-admin-row" *ngFor="let r of recentReports()">
+          <mat-icon aria-hidden="true">flag</mat-icon>
+          <div class="sl-admin-row__main">
+            <div class="sl-admin-row__top">
+              <div class="sl-admin-row__label">{{ r.reportType }} · {{ r.priority }}</div>
+              <div class="sl-admin-row__time">{{ r.createdAt | date: 'short' }}</div>
+            </div>
+            <div class="sl-admin-row__text">{{ r.target }}</div>
+          </div>
+          <mat-chip-set aria-label="Status">
+            <mat-chip class="sl-chip" [attr.data-status]="r.status">{{ r.status }}</mat-chip>
+          </mat-chip-set>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="sl-admin-panel">
+      <div class="sl-admin-panel__title">Pending verifications</div>
+      <div class="sl-admin-split">
+        <div class="sl-admin-split__col">
+          <div class="sl-admin-panel__subtitle">Businesses</div>
+          <div class="sl-admin-mini" *ngFor="let b of pendingBusinesses()">
+            <mat-icon aria-hidden="true">store</mat-icon>
+            <div class="sl-admin-mini__main">
+              <div class="sl-admin-mini__name">{{ b.businessName }}</div>
+              <div class="sl-admin-mini__meta">{{ b.area }} · {{ b.category }}</div>
+            </div>
+            <mat-chip-set>
+              <mat-chip class="sl-chip" data-status="Pending">Pending</mat-chip>
+            </mat-chip-set>
+          </div>
+        </div>
+
+        <div class="sl-admin-split__col">
+          <div class="sl-admin-panel__subtitle">Societies</div>
+          <div class="sl-admin-mini" *ngFor="let s of pendingSocieties()">
+            <mat-icon aria-hidden="true">apartment</mat-icon>
+            <div class="sl-admin-mini__main">
+              <div class="sl-admin-mini__name">{{ s.societyName }}</div>
+              <div class="sl-admin-mini__meta">{{ s.area }} · {{ s.totalMembers }} members</div>
+            </div>
+            <mat-chip-set>
+              <mat-chip class="sl-chip" data-status="Pending">Pending</mat-chip>
+            </mat-chip-set>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="sl-admin-panel">
+      <div class="sl-admin-panel__title">User growth</div>
+      <div class="sl-admin-chart">Chart placeholder</div>
+    </mat-card>
+
+    <mat-card class="sl-admin-panel">
+      <div class="sl-admin-panel__title">Category activity</div>
+      <div class="sl-admin-chart">Chart placeholder</div>
+    </mat-card>
+
+    <mat-card class="sl-admin-panel sl-admin-panel--wide">
+      <div class="sl-admin-panel__title">Moderation queue</div>
+      <div class="sl-admin-chart">Queue placeholder (see Moderation page for actions)</div>
+    </mat-card>
+  </div>
+</div>
+

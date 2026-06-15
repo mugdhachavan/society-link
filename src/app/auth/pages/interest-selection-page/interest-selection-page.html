@@ -1,0 +1,32 @@
+<div class="wrap" [class.embedded]="embedded">
+  @if (!embedded) {
+    <div class="sl-container head">
+      <h1>Select your interests</h1>
+      <p>Pick a few topics to personalize your feed and recommendations.</p>
+    </div>
+  }
+
+  <div class="sl-container">
+    <mat-card class="sl-card">
+      <mat-card-content>
+        <form [formGroup]="activeForm">
+          <mat-chip-set class="chips" aria-label="Interest selection">
+            @for (opt of options; track opt) {
+              <mat-chip-option
+                [selected]="isSelected(opt)"
+                (selectionChange)="toggle(opt)"
+              >
+                {{ opt }}
+              </mat-chip-option>
+            }
+          </mat-chip-set>
+          <div class="hint">
+            <mat-icon aria-hidden="true">tune</mat-icon>
+            You can change this later from settings.
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

@@ -1,0 +1,19 @@
+.chip mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+}
+
+.chip {
+  border-radius: 12px;
+  border: 1px solid var(--sl-border);
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.chip[aria-selected="true"] {
+  background: rgba(30, 136, 229, 0.12);
+  border-color: rgba(30, 136, 229, 0.35);
+}

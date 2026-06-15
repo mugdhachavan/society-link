@@ -1,0 +1,100 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="sl-profile" *ngIf="profile() as p">
+  <mat-card class="sl-profile__header">
+    <div class="sl-profile__banner" aria-hidden="true"></div>
+
+    <div class="sl-profile__hero">
+      <div class="sl-avatar-wrap">
+        <div class="sl-avatar" [style.background]="p.avatarColor" aria-hidden="true">{{ p.avatarText }}</div>
+      </div>
+
+      <div class="sl-profile__who">
+        <div class="sl-profile__name">
+          {{ p.fullName }}
+          <span class="sl-verified" *ngIf="p.verified" aria-label="Verified">
+            <mat-icon>verified</mat-icon>
+            Verified
+          </span>
+        </div>
+
+        <div class="sl-profile__meta">
+          <span><mat-icon aria-hidden="true">place</mat-icon> {{ p.area }}</span>
+          <span><mat-icon aria-hidden="true">apartment</mat-icon> {{ p.societyName }}</span>
+          <span><mat-icon aria-hidden="true">badge</mat-icon> {{ p.role }}</span>
+        </div>
+      </div>
+
+      <div class="sl-profile__actions">
+        <button mat-flat-button color="primary" type="button" (click)="editProfile()">
+          <mat-icon>edit</mat-icon>
+          Edit profile
+        </button>
+      </div>
+    </div>
+
+    <div class="sl-profile__quick">
+      <div class="sl-quick">
+        <mat-icon aria-hidden="true">call</mat-icon>
+        <div class="sl-quick__label">Mobile</div>
+        <div class="sl-quick__value">{{ p.mobile }}</div>
+      </div>
+      <div class="sl-quick">
+        <mat-icon aria-hidden="true">mail</mat-icon>
+        <div class="sl-quick__label">Email</div>
+        <div class="sl-quick__value">{{ p.email }}</div>
+      </div>
+      <div class="sl-quick">
+        <mat-icon aria-hidden="true">location_city</mat-icon>
+        <div class="sl-quick__label">Society</div>
+        <div class="sl-quick__value">{{ p.societyName }}</div>
+      </div>
+      <div class="sl-quick" *ngIf="p.flatNumber">
+        <mat-icon aria-hidden="true">meeting_room</mat-icon>
+        <div class="sl-quick__label">Flat</div>
+        <div class="sl-quick__value">{{ p.flatNumber }}</div>
+      </div>
+    </div>
+  </mat-card>
+
+  <div class="sl-profile__grid">
+    <div class="sl-profile__col">
+      <app-trust-score-card [score]="p.trustScore" [label]="p.trustLabel" [breakdown]="p.trust" />
+      <app-badge-card [badges]="p.badges" />
+
+      <mat-card class="sl-about">
+        <div class="sl-section__title">About</div>
+        <div class="sl-about__text">{{ p.bio }}</div>
+      </mat-card>
+    </div>
+
+    <div class="sl-profile__col">
+      <app-interest-skill
+        title="Interests"
+        icon="interests"
+        [items]="p.interests"
+        placeholder="Add interest"
+        (add)="addInterest($event)"
+        (remove)="removeInterest($event)"
+      />
+      <app-interest-skill
+        title="Skills"
+        icon="psychology"
+        [items]="p.skills"
+        placeholder="Add skill"
+        (add)="addSkill($event)"
+        (remove)="removeSkill($event)"
+      />
+
+      <app-privacy-settings [value]="p.privacy" (valueChange)="setPrivacy($event)" />
+
+      <app-account-settings
+        (changePassword)="changePassword()"
+        (openNotifications)="openNotifications()"
+        (blockedUsers)="blockedUsers()"
+        (deleteAccount)="deleteAccount()"
+        (logout)="logout()"
+      />
+    </div>
+  </div>
+</div>

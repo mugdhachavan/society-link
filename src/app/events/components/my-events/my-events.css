@@ -1,0 +1,47 @@
+.my {
+  border: 1px solid var(--sl-border);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.my mat-card-content {
+  padding: 12px;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.t {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 1100;
+}
+
+.t mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.c {
+  color: var(--sl-muted);
+  font-weight: 1100;
+}
+
+.empty {
+  color: var(--sl-muted);
+  font-weight: 800;
+  padding: 4px 0;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+

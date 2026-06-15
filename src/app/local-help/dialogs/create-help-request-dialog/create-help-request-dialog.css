@@ -1,0 +1,54 @@
+.chd-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 18px 8px;
+}
+
+.chd-title .t {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.chd-title mat-icon {
+  color: var(--sl-primary);
+}
+
+.chd-content {
+  padding: 0 18px 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.chd-actions {
+  padding: 8px 18px 18px;
+}
+
+.chd-actions .mat-mdc-raised-button,
+.chd-actions .mat-mdc-button {
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: span 1;
+  }
+}
+

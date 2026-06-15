@@ -1,0 +1,55 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="stats">
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">groups</mat-icon> Total</div>
+        <div class="v">{{ stats().total }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">admin_panel_settings</mat-icon> Admins</div>
+        <div class="v">{{ stats().admins }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content>
+        <div class="k"><mat-icon aria-hidden="true">verified</mat-icon> Verified</div>
+        <div class="v">{{ stats().verified }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="sl-card stat">
+      <mat-card-content class="ctaCard">
+        <button mat-stroked-button type="button" (click)="openVerification()">
+          <mat-icon aria-hidden="true">fact_check</mat-icon>
+          Verification requests
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="sl-card shell">
+    <mat-card-content>
+      <div class="top">
+        <mat-form-field appearance="outline" class="search">
+          <mat-label>Search members</mat-label>
+          <input matInput [value]="query()" (input)="setQuery($any($event.target).value || '')" placeholder="Name, flat, tower, role" />
+        </mat-form-field>
+        <button mat-stroked-button type="button" class="clear" (click)="setQuery('')" [disabled]="!query()">
+          <mat-icon aria-hidden="true">close</mat-icon>
+          Clear
+        </button>
+      </div>
+
+      <app-society-member-list
+        [isAdmin]="true"
+        [members]="filteredMembers()"
+        [approvalRequests]="[]"
+        (removeMember)="removeMember($event)"
+      />
+    </mat-card-content>
+  </mat-card>
+</div>
+

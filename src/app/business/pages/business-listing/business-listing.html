@@ -1,0 +1,62 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+    </div>
+  </div>
+
+  <app-business-filter [value]="filters()" (valueChange)="setFilters($event)" />
+
+  <div class="topRow">
+    <mat-card class="sl-card featured">
+      <div class="fh">
+        <div class="t">
+          <mat-icon aria-hidden="true">workspace_premium</mat-icon>
+          Featured businesses
+        </div>
+        <div class="c">{{ featured().length }}</div>
+      </div>
+      <div class="fgrid">
+        @for (b of featured(); track trackById($index, b)) {
+          <app-business-card [business]="b" (open)="openDetail($event)" (save)="onSave($event)" (contact)="onContact($event)" (directions)="onDirections($event)" />
+        }
+      </div>
+    </mat-card>
+
+    <mat-card class="sl-card map">
+      <mat-card-content>
+        <div class="mh">
+          <mat-icon aria-hidden="true">map</mat-icon>
+          Map
+        </div>
+        <div class="mp">
+          <div class="pin">
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+          </div>
+          <div class="txt">
+            <div class="a">Map preview (placeholder)</div>
+            <div class="b">Show businesses around your area on a map in future.</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="section">
+    <div class="sh">
+      <div class="t">
+        <mat-icon aria-hidden="true">storefront</mat-icon>
+        Businesses
+      </div>
+      <div class="c">{{ filtered().length }} results</div>
+    </div>
+
+    <div class="grid">
+      @for (b of filtered(); track trackById($index, b)) {
+        <app-business-card [business]="b" (open)="openDetail($event)" (save)="onSave($event)" (contact)="onContact($event)" (directions)="onDirections($event)" />
+      }
+    </div>
+  </div>
+</div>
+

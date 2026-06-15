@@ -1,0 +1,40 @@
+<div class="rp">
+  @for (card of cards; track card.title) {
+    <mat-card class="sl-card rp-card">
+      <mat-card-header>
+        <mat-card-title>
+          <span class="titleRow">
+            <span class="title">
+            <mat-icon aria-hidden="true">{{ card.icon }}</mat-icon>
+            {{ card.title }}
+            </span>
+            <a class="viewAll" href="javascript:void(0)">View all</a>
+          </span>
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="list">
+          @for (it of card.items; track it.primary) {
+            <div class="row">
+              <div class="ic" [class]="'ic ic--' + it.tone">
+                <mat-icon aria-hidden="true">{{ it.icon }}</mat-icon>
+              </div>
+              <div class="txt">
+                <div class="p">{{ it.primary }}</div>
+                <div class="s">
+                  @if (it.badge) {
+                    <span class="badge" [class]="'badge badge--' + it.tone">{{ it.badge }}</span>
+                  }
+                  @if (it.meta) {
+                    <span class="dot" aria-hidden="true">•</span>
+                    <span class="meta">{{ it.meta }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

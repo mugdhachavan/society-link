@@ -1,0 +1,121 @@
+<div class="sl-page">
+  <div class="sl-container page">
+    <div class="head">
+      <h1>Onboarding</h1>
+      <p>Complete a few steps to personalize your experience (frontend-only flow).</p>
+    </div>
+
+    <mat-card class="sl-card">
+      <mat-card-content>
+        <mat-stepper
+          linear
+          [orientation]="(isSmall$ | async) ? 'vertical' : 'horizontal'"
+        >
+          <mat-step [stepControl]="profileForm">
+            <form [formGroup]="profileForm">
+              <ng-template matStepLabel>Basic Profile</ng-template>
+              <app-profile-setup-page [embedded]="true" [form]="profileForm" />
+              <div class="step-actions">
+                <button mat-raised-button color="primary" matStepperNext type="button">
+                  Continue
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step [stepControl]="locationForm">
+            <form [formGroup]="locationForm">
+              <ng-template matStepLabel>Location Permission</ng-template>
+              <div class="panel">
+                <div class="panel-ic"><mat-icon>my_location</mat-icon></div>
+                <div class="panel-body">
+                  <div class="panel-title">Allow location access</div>
+                  <div class="panel-sub">
+                    We use your area to show nearby posts, local vendors, and relevant
+                    alerts. (Dummy permission request)
+                  </div>
+                </div>
+                <button mat-raised-button color="primary" type="button" (click)="allowLocation()">
+                  Allow
+                </button>
+              </div>
+
+              <div class="step-actions">
+                <button mat-button matStepperPrevious type="button">Back</button>
+                <button
+                  mat-raised-button
+                  color="primary"
+                  matStepperNext
+                  type="button"
+                  [disabled]="locationForm.invalid"
+                >
+                  Continue
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step>
+            <ng-template matStepLabel>Interest Selection</ng-template>
+            <app-interest-selection-page [embedded]="true" [form]="interestsForm" />
+            <div class="step-actions">
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <button mat-raised-button color="primary" matStepperNext type="button">
+                Continue
+              </button>
+            </div>
+          </mat-step>
+
+          <mat-step>
+            <ng-template matStepLabel>Society Joining</ng-template>
+            <app-join-society-option-page [embedded]="true" [form]="societyForm" />
+            <div class="step-actions">
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <button mat-raised-button color="primary" matStepperNext type="button">
+                Continue
+              </button>
+            </div>
+          </mat-step>
+
+          <mat-step>
+            <ng-template matStepLabel>Privacy Settings</ng-template>
+            <div class="privacy">
+              <div class="privacy-head">
+                <div>
+                  <div class="privacy-title">Control what others see</div>
+                  <div class="privacy-sub">These are default toggles you can change later.</div>
+                </div>
+              </div>
+
+              <div class="toggles" [formGroup]="privacyForm">
+                <mat-slide-toggle formControlName="hideExactAddress"
+                  >Hide exact address</mat-slide-toggle
+                >
+                <mat-slide-toggle formControlName="showOnlyAreaName"
+                  >Show only area name</mat-slide-toggle
+                >
+                <mat-slide-toggle formControlName="allowVerifiedOnly"
+                  >Allow messages from verified users only</mat-slide-toggle
+                >
+                <mat-slide-toggle formControlName="noPhoneExposure"
+                  >No direct phone number exposure</mat-slide-toggle
+                >
+                <mat-slide-toggle formControlName="womenOnlyVisibility"
+                  >Women-only activity visibility</mat-slide-toggle
+                >
+              </div>
+            </div>
+
+            <div class="step-actions">
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <button mat-raised-button color="primary" type="button" (click)="finish()">
+                Finish
+              </button>
+            </div>
+          </mat-step>
+        </mat-stepper>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

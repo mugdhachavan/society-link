@@ -1,0 +1,27 @@
+<mat-card class="sl-tags">
+  <div class="sl-tags__title">
+    <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+    {{ title }}
+  </div>
+
+  <mat-chip-set class="sl-tags__chips" aria-label="Tags">
+    <mat-chip class="sl-tags__chip" *ngFor="let i of items" (removed)="remove.emit(i)">
+      {{ i }}
+      <button matChipRemove type="button" aria-label="Remove">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-chip>
+  </mat-chip-set>
+
+  <div class="sl-tags__add">
+    <mat-form-field class="sl-tags__field" appearance="outline">
+      <mat-label>{{ placeholder }}</mat-label>
+      <input matInput [value]="draft" (input)="draft = $any($event.target).value" (keydown.enter)="addDraft()" />
+    </mat-form-field>
+    <button mat-stroked-button type="button" (click)="addDraft()" [disabled]="!draft.trim()">
+      <mat-icon>add</mat-icon>
+      Add
+    </button>
+  </div>
+</mat-card>
+

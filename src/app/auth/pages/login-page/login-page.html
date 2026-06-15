@@ -1,0 +1,82 @@
+<div class="sl-page">
+  <div class="sl-container sl-auth-layout">
+    <aside class="sl-auth-aside">
+      <h1>Welcome back</h1>
+      <p>
+        Sign in to continue discovering nearby people, society updates, and trusted
+        local businesses.
+      </p>
+      <div class="aside-points">
+        <div class="pt">
+          <mat-icon aria-hidden="true">bolt</mat-icon>
+          Quick access to your community feed
+        </div>
+        <div class="pt">
+          <mat-icon aria-hidden="true">verified_user</mat-icon>
+          Safer conversations with verification controls
+        </div>
+        <div class="pt">
+          <mat-icon aria-hidden="true">storefront</mat-icon>
+          Save favourite vendors and offers
+        </div>
+      </div>
+    </aside>
+
+    <div class="sl-auth-form">
+      <mat-card class="sl-card">
+        <mat-card-header>
+          <mat-card-title>Login</mat-card-title>
+          <mat-card-subtitle>&nbsp;</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form class="sl-form-grid" [formGroup]="form" (ngSubmit)="submit()">
+            <mat-form-field appearance="outline">
+              <mat-label>Email / Mobile Number</mat-label>
+              <input matInput formControlName="identity" autocomplete="username" />
+              @if (form.controls.identity.touched && form.controls.identity.invalid) {
+                <mat-error>Required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input
+                matInput
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                mat-icon-button
+                matSuffix
+                (click)="hidePassword = !hidePassword"
+                [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'"
+              >
+                <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              @if (form.controls.password.touched && form.controls.password.invalid) {
+                <mat-error>Password must be at least 6 characters</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="sl-actions">
+              <mat-checkbox formControlName="rememberMe">Remember me</mat-checkbox>
+              <a class="link" routerLink="/forgot-password">Forgot password?</a>
+            </div>
+
+            <button class="sl-full" mat-raised-button color="primary" type="submit">
+              Login
+            </button>
+
+            <div class="footer">
+              <span>New here?</span>
+              <a routerLink="/register">Create an account</a>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="wrap" [class.embedded]="embedded">
+  @if (!embedded) {
+    <div class="sl-container head">
+      <h1>Profile setup</h1>
+      <p>Complete your basic profile to personalize nearby recommendations.</p>
+    </div>
+  }
+
+  <div class="sl-container">
+    <mat-card class="sl-card">
+      <mat-card-content>
+        <form class="grid" [formGroup]="activeForm">
+          <div class="photo">
+            <div class="avatar" [class.hasPhoto]="!!photoDataUrl">
+              @if (photoDataUrl) {
+                <img [src]="photoDataUrl" alt="Profile preview" />
+              } @else {
+                <mat-icon aria-hidden="true">person</mat-icon>
+              }
+            </div>
+            <label class="upload">
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onFileSelected(($any($event.target).files?.[0]) ?? null)"
+              />
+              <span>
+                <mat-icon aria-hidden="true">upload</mat-icon>
+                Upload Photo
+              </span>
+            </label>
+            <div class="hint">UI-only upload preview</div>
+          </div>
+
+          <div class="fields">
+            <mat-form-field appearance="outline">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="fullName" autocomplete="name" />
+              @if (
+                activeForm.get('fullName')?.touched && activeForm.get('fullName')?.invalid
+              ) {
+                <mat-error>Required</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="row">
+              <mat-form-field appearance="outline">
+                <mat-label>Area</mat-label>
+                <input matInput formControlName="area" />
+                @if (activeForm.get('area')?.touched && activeForm.get('area')?.invalid) {
+                  <mat-error>Required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Society Name</mat-label>
+                <input matInput formControlName="societyName" />
+              </mat-form-field>
+            </div>
+
+            <div class="row">
+              <mat-form-field appearance="outline">
+                <mat-label>Flat Number (Optional)</mat-label>
+                <input matInput formControlName="flatNumber" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Skills</mat-label>
+                <input matInput formControlName="skills" placeholder="e.g., Cooking, Yoga, Music" />
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Short Bio</mat-label>
+              <textarea
+                matInput
+                rows="3"
+                formControlName="bio"
+                placeholder="Tell your neighbours what you’re into…"
+              ></textarea>
+            </mat-form-field>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

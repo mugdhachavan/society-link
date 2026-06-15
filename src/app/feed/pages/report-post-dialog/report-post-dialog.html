@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Report post</h2>
+
+<mat-dialog-content class="content">
+  <div class="hint">
+    <mat-icon aria-hidden="true">info</mat-icon>
+    Reporting post ID: <strong>{{ data.postId }}</strong>
+  </div>
+
+  <form class="grid" [formGroup]="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Reason</mat-label>
+      <mat-select formControlName="reason">
+        @for (r of reasons; track r) {
+          <mat-option [value]="r">{{ r }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Details (optional)</mat-label>
+      <textarea matInput rows="3" formControlName="details"></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Cancel</button>
+  <button mat-raised-button color="warn" type="button" (click)="submit()">Submit</button>
+</mat-dialog-actions>
+

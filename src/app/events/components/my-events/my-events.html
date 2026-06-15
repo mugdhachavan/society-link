@@ -1,0 +1,22 @@
+<mat-card class="sl-card my">
+  <mat-card-content>
+    <div class="h">
+      <div class="t">
+        <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+        {{ title }}
+      </div>
+      <div class="c">{{ events.length }}</div>
+    </div>
+
+    @if (events.length === 0) {
+      <div class="empty">No events yet. Join one to see it here.</div>
+    } @else {
+      <div class="list">
+        @for (e of events; track e.id) {
+          <app-event-card [event]="e" />
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>
+

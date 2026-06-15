@@ -1,0 +1,145 @@
+.dlgTitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 10px;
+  margin: 0;
+}
+
+.dlgTitle > div {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  color: var(--sl-primary);
+}
+
+.ttl {
+  font-size: 24px;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sub {
+  margin-top: 6px;
+  color: var(--sl-muted);
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 44ch;
+}
+
+.closeBtn {
+  margin-top: -2px;
+}
+
+.content {
+  padding: 0 22px 10px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.fgrp {
+  display: grid;
+  gap: 6px;
+}
+
+.lbl {
+  font-size: 13px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--sl-text) 85%, var(--sl-muted));
+}
+
+.req {
+  color: #e11d48;
+  font-weight: 900;
+}
+
+.opt {
+  color: var(--sl-muted);
+  font-weight: 700;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.upload input {
+  display: none;
+}
+
+.upload {
+  margin-top: 4px;
+}
+
+.uploadBtn span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 1px dashed rgba(30, 136, 229, 0.45);
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--sl-primary);
+  background: rgba(255, 255, 255, 0.88);
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.uploadBtn span:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(30, 136, 229, 0.62);
+}
+
+.uploadBtn span:active {
+  transform: translateY(1px);
+}
+
+.preview {
+  position: relative;
+  margin-top: 10px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--sl-border);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.preview img {
+  width: 100%;
+  display: block;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+@media (max-width: 600px) {
+  .dlgTitle {
+    padding-inline: 16px;
+  }
+
+  .content {
+    padding-inline: 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

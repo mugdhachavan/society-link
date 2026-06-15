@@ -1,0 +1,23 @@
+.sl-settings {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sl-settings__title {
+  font-weight: 700;
+  padding: 14px 14px 0 14px;
+  color: rgba(0, 0, 0, 0.84);
+}
+
+.sl-settings__subtitle {
+  padding: 2px 14px 10px 14px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+}
+
+.sl-settings__grid {
+  padding: 10px 14px 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+

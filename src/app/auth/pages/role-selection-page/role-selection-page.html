@@ -1,0 +1,46 @@
+<div class="sl-page">
+  <div class="sl-container page">
+    <div class="head">
+      <h1>Select your role</h1>
+      <p>This helps tailor onboarding and privacy defaults (dummy flow).</p>
+    </div>
+
+    <div class="grid">
+      @for (r of roles; track r.key) {
+        <mat-card
+          class="sl-card role-card"
+          [class.selected]="selectedRole === r.key"
+        >
+          <mat-card-content>
+            <div class="role-ic">
+              <mat-icon aria-hidden="true">{{ r.icon }}</mat-icon>
+            </div>
+            <div class="role-title">{{ r.title }}</div>
+            <div class="role-desc">{{ r.description }}</div>
+            <button
+              mat-stroked-button
+              color="primary"
+              type="button"
+              (click)="selectRole(r.key)"
+            >
+              Select
+            </button>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <div class="bottom">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        [disabled]="!selectedRole"
+        (click)="continue()"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+</div>
+

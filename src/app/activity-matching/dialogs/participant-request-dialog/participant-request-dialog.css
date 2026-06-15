@@ -1,0 +1,54 @@
+.prd-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 18px 8px;
+}
+
+.prd-title .t {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.prd-title mat-icon {
+  color: var(--sl-accent);
+}
+
+.prd-content {
+  padding: 0 18px 10px;
+}
+
+.summary {
+  padding: 12px 12px;
+  border-radius: 14px;
+  background: rgba(30, 136, 229, 0.08);
+  border: 1px solid rgba(30, 136, 229, 0.18);
+  margin-bottom: 12px;
+}
+
+.summary .a {
+  font-weight: 1000;
+  letter-spacing: -0.01em;
+}
+
+.summary .b {
+  margin-top: 3px;
+  color: var(--sl-muted);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.prd-actions {
+  padding: 8px 18px 18px;
+}
+
+.prd-actions .mat-mdc-raised-button,
+.prd-actions .mat-mdc-button {
+  border-radius: 999px;
+  font-weight: 900;
+}
+

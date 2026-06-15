@@ -1,0 +1,19 @@
+<mat-card class="sl-chat-card" *ngIf="conversation as c">
+  <app-chat-header
+    [title]="c.title"
+    [type]="c.type"
+    [statusText]="statusTextFor(c)"
+    (back)="back.emit()"
+    (block)="block.emit()"
+    (report)="report.emit()"
+  />
+
+  <div class="sl-chat-body" #scrollEl>
+    <div class="sl-chat-day">Today</div>
+    <div class="sl-chat-msg" *ngFor="let m of c.messages">
+      <app-message-bubble [message]="m" />
+    </div>
+  </div>
+
+  <app-message-input (send)="send.emit($event)" />
+</mat-card>

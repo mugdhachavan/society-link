@@ -1,0 +1,134 @@
+.sl-notif {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sl-notif.is-unread {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+.sl-notif.is-emergency {
+  background: rgba(220, 38, 38, 0.06);
+  border-color: rgba(220, 38, 38, 0.22);
+}
+
+.sl-notif__row {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+}
+
+.sl-notif__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.04);
+  flex: none;
+}
+
+.sl-notif.is-unread .sl-notif__icon {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.sl-notif.is-emergency .sl-notif__icon {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.sl-notif__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.sl-notif__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sl-notif__title {
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.84);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sl-notif__time {
+  flex: none;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.sl-notif__message {
+  margin-top: 4px;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.35;
+}
+
+.sl-notif__bottom {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sl-notif__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sl-chip {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.sl-chip[data-group='Alerts'] {
+  border-color: rgba(220, 38, 38, 0.22);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.sl-chip[data-group='Activity'] {
+  border-color: rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.sl-chip[data-group='Marketplace'] {
+  border-color: rgba(124, 58, 237, 0.22);
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.sl-chip[data-group='Business'] {
+  border-color: rgba(15, 118, 110, 0.22);
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.sl-chip[data-group='Society'] {
+  border-color: rgba(180, 83, 9, 0.22);
+  background: rgba(180, 83, 9, 0.06);
+}
+
+.sl-chip[data-group='Recommendations'] {
+  border-color: rgba(190, 18, 60, 0.22);
+  background: rgba(190, 18, 60, 0.06);
+}
+
+@media (max-width: 720px) {
+  .sl-notif__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sl-notif__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+

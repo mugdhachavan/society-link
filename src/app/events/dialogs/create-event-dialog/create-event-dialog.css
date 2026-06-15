@@ -1,0 +1,89 @@
+.ced-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 18px 8px;
+}
+
+.ced-title .t {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 1100;
+  letter-spacing: -0.02em;
+}
+
+.ced-title mat-icon {
+  color: var(--sl-primary);
+}
+
+.ced-content {
+  padding: 0 18px 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.up {
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 18px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.uTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 1000;
+}
+
+.uTitle mat-icon {
+  color: var(--sl-primary);
+}
+
+.file {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  color: var(--sl-muted);
+}
+
+.file mat-icon {
+  color: var(--sl-primary);
+}
+
+.ced-actions {
+  padding: 8px 18px 18px;
+}
+
+.ced-actions .mat-mdc-raised-button,
+.ced-actions .mat-mdc-button {
+  border-radius: 999px;
+  font-weight: 1000;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: span 1;
+  }
+}
+

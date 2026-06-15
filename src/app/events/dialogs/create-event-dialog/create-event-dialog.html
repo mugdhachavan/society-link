@@ -1,0 +1,98 @@
+<div class="ced">
+  <div mat-dialog-title class="ced-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">event_available</mat-icon>
+      Create event
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="ced-content" [formGroup]="form">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Event title</mat-label>
+        <input matInput formControlName="title" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" required>
+          @for (c of categories; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="dp" formControlName="date" required />
+        <mat-datepicker-toggle matSuffix [for]="dp" />
+        <mat-datepicker #dp />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Start time</mat-label>
+        <input matInput type="time" formControlName="startTime" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>End time</mat-label>
+        <input matInput type="time" formControlName="endTime" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Organizer name</mat-label>
+        <input matInput formControlName="organizer" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Maximum participants</mat-label>
+        <input matInput type="number" min="1" formControlName="maxParticipants" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Visibility</mat-label>
+        <mat-select formControlName="visibility" required>
+          @for (v of visibility; track v) {
+            <mat-option [value]="v">{{ v }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" formControlName="description" placeholder="Optional details..."></textarea>
+      </mat-form-field>
+
+      <div class="span2 up">
+        <div class="uTitle">
+          <mat-icon aria-hidden="true">photo_library</mat-icon>
+          Image upload UI (optional)
+        </div>
+        <input type="file" (change)="onImageSelected($any($event.target).files)" />
+        @if (form.value.imageName) {
+          <div class="file">
+            <mat-icon aria-hidden="true">image</mat-icon>
+            {{ form.value.imageName }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="ced-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submit()">
+      <mat-icon aria-hidden="true">check</mat-icon>
+      Create
+    </button>
+  </div>
+</div>
+

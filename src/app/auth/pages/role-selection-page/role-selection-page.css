@@ -1,0 +1,74 @@
+.page {
+  padding: 28px 0 50px;
+}
+
+.head h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-size: clamp(26px, 3vw, 40px);
+}
+
+.head p {
+  margin: 8px 0 0;
+  color: var(--sl-muted);
+}
+
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.role-card {
+  border: 1px solid var(--sl-border);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.role-card:hover {
+  transform: translateY(-2px);
+}
+
+.role-card.selected {
+  border-color: rgba(30, 136, 229, 0.55);
+  box-shadow: 0 16px 40px rgba(30, 136, 229, 0.14);
+}
+
+.role-ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 136, 229, 0.1);
+  color: var(--sl-primary);
+  margin-bottom: 10px;
+}
+
+.role-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.role-desc {
+  margin: 6px 0 14px;
+  color: var(--sl-muted);
+  line-height: 1.6;
+}
+
+.bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom button {
+    width: 100%;
+  }
+}
+

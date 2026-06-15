@@ -1,0 +1,42 @@
+<div class="shell">
+  <mat-sidenav-container class="container">
+    <mat-sidenav
+      #sidenav
+      class="sidenav"
+      [mode]="((isTablet$ | async) ?? false) ? 'over' : 'side'"
+      [opened]="!((isTablet$ | async) ?? false)"
+      (openedChange)="onSidenavOpenedChange($event)"
+    >
+      <app-sidebar
+        [role]="currentRole"
+        [collapsed]="(collapsedSidebar$ | async) ?? false"
+      />
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      @if (!((((isTablet$ | async) ?? false) && sidenavOpened))) {
+        <app-header
+          [compact]="(isTablet$ | async) ?? false"
+          (menuToggle)="toggleMenu()"
+          (searchSubmit)="onSearch($event)"
+          (logout)="onLogout()"
+          (switchRole)="onSwitchRole()"
+        />
+      }
+
+      <div class="grid" [class.hasRight]="((showRightPanel$ | async) ?? false)">
+        <main class="main">
+          <router-outlet />
+        </main>
+
+        @if ((showRightPanel$ | async) ?? false) {
+          <aside class="right">
+            <app-right-suggestion-panel />
+          </aside>
+        }
+      </div>
+
+      <!-- Mobile footer nav removed -->
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

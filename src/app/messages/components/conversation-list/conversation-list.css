@@ -1,0 +1,141 @@
+.sl-conv-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sl-conv-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 0 12px;
+}
+
+.sl-conv-card__title {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.78);
+}
+
+.sl-conv-list {
+  padding: 8px;
+  overflow: auto;
+}
+
+.sl-conv-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sl-conv-row:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.sl-conv-row.is-selected {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.sl-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  flex: none;
+}
+
+.sl-conv-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.sl-conv-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sl-conv-name {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sl-conv-time {
+  flex: none;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.sl-conv-bottom {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sl-conv-preview {
+  min-width: 0;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sl-conv-meta {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex: none;
+}
+
+.sl-type-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.sl-type-badge[data-type='Marketplace'] {
+  border-color: rgba(124, 58, 237, 0.26);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.sl-type-badge[data-type='Business'] {
+  border-color: rgba(15, 118, 110, 0.26);
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.sl-type-badge[data-type='Activity'] {
+  border-color: rgba(37, 99, 235, 0.26);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.sl-type-badge[data-type='Society'] {
+  border-color: rgba(180, 83, 9, 0.26);
+  background: rgba(180, 83, 9, 0.08);
+}
+
+.sl-unread {
+  display: inline-flex;
+  align-items: center;
+}
+

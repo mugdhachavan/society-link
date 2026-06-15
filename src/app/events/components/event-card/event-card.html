@@ -1,0 +1,52 @@
+<mat-card class="sl-card ev">
+  <div class="media" [class.photo]="!!event.imageUrl" [style.backgroundImage]="event.imageUrl ? 'url(' + event.imageUrl + ')' : null">
+    @if (!event.imageUrl) {
+      <div class="ic">
+        <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+      </div>
+    }
+    <div class="dateBadge">
+      <div class="m">{{ event.dateISO | date:'MMM' }}</div>
+      <div class="d">{{ event.dateISO | date:'d' }}</div>
+    </div>
+  </div>
+
+  <mat-card-content class="content">
+    <div class="title">{{ event.title }}</div>
+    <div class="meta">
+      <span class="pill"><mat-icon aria-hidden="true">event</mat-icon> {{ event.dateISO | date:'EEE, MMM d' }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ event.startTime }} – {{ event.endTime }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">place</mat-icon> {{ event.location }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ event.organizer }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">category</mat-icon> {{ event.category }}</span>
+    </div>
+
+    <div class="counts">
+      <span class="pill"><mat-icon aria-hidden="true">groups</mat-icon> {{ event.joinedCount }}/{{ event.maxParticipants }} joined</span>
+      <span class="pill"><mat-icon aria-hidden="true">public</mat-icon> {{ event.visibility }}</span>
+    </div>
+
+    <div class="actions">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        class="joinBtn"
+        [class.joined]="event.joinedByMe"
+        (click)="onJoin()"
+        [disabled]="isFull"
+      >
+        <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+        {{ joinLabel }}
+      </button>
+      <button mat-stroked-button type="button" class="intBtn" [class.on]="event.interestedByMe" (click)="onInterested()">
+        <mat-icon aria-hidden="true">{{ event.interestedByMe ? 'favorite' : 'favorite_border' }}</mat-icon>
+        Interested
+      </button>
+      <button mat-icon-button type="button" (click)="onShare()" aria-label="Share" matTooltip="Share (mock)">
+        <mat-icon aria-hidden="true">share</mat-icon>
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+

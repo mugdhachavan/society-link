@@ -1,0 +1,79 @@
+<mat-card class="sl-card post">
+  <mat-card-content>
+    <div class="head">
+      <div class="avatar" [attr.aria-label]="post.user.name">{{ post.user.avatarText }}</div>
+      <div class="meta">
+        <div class="line1">
+          <span class="name">{{ post.user.name }}</span>
+          @if (post.user.verified) {
+            <span class="verified" matTooltip="Verified">
+              <mat-icon aria-hidden="true">verified</mat-icon>
+            </span>
+          }
+          <span class="dot">•</span>
+          <span class="area">{{ post.area }}</span>
+        </div>
+        <div class="line2">
+          <span class="time">{{ timeAgo(post.createdAt) }}</span>
+          <span class="tag" [attr.data-cat]="post.category">{{ categoryLabel() }}</span>
+          @if (post.category === 'alert' && post.priority) {
+            <span class="priority" [attr.data-priority]="post.priority">{{ post.priority }}</span>
+          }
+        </div>
+      </div>
+
+      <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Post menu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="report.emit(post.id)">
+          <mat-icon>report</mat-icon>
+          <span>Report</span>
+        </button>
+        <button mat-menu-item (click)="save.emit(post.id)">
+          <mat-icon>{{ post.viewerState.saved ? 'bookmark' : 'bookmark_border' }}</mat-icon>
+          <span>{{ post.viewerState.saved ? 'Saved' : 'Save' }}</span>
+        </button>
+      </mat-menu>
+    </div>
+
+    @if (post.title) {
+      <div class="title">{{ post.title }}</div>
+    }
+    <div class="desc">{{ post.description }}</div>
+
+    @if (post.imageDataUrl) {
+      <div class="imgWrap">
+        <img [src]="post.imageDataUrl" alt="Post image" />
+      </div>
+    }
+
+    <div class="stats">
+      <span><strong>{{ post.stats.likes }}</strong> likes</span>
+      <span class="dot">•</span>
+      <span><strong>{{ post.stats.comments }}</strong> comments</span>
+    </div>
+
+    <div class="actions">
+      <button mat-button type="button" (click)="like.emit(post.id)">
+        <mat-icon aria-hidden="true">{{ post.viewerState.liked ? 'thumb_up' : 'thumb_up_off_alt' }}</mat-icon>
+        Like
+      </button>
+      <button mat-button type="button">
+        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+        Comment
+      </button>
+      <button mat-button type="button" (click)="share.emit(post.id)">
+        <mat-icon aria-hidden="true">share</mat-icon>
+        Share
+      </button>
+      <button mat-button type="button" (click)="save.emit(post.id)" class="end">
+        <mat-icon aria-hidden="true">{{
+          post.viewerState.saved ? 'bookmark' : 'bookmark_border'
+        }}</mat-icon>
+        Save
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+

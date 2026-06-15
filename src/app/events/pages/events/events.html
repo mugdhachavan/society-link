@@ -1,0 +1,53 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+    </div>
+
+    <button mat-button class="sl-create-btn" type="button" (click)="openCreateEvent()">
+      <span>Create event</span>
+      <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+    </button>
+  </div>
+
+  <app-event-filter [value]="filters()" (valueChange)="setFilters($event)" />
+
+  <mat-tab-group>
+    <mat-tab label="Upcoming">
+      <div class="pad">
+        <div class="grid">
+          @for (e of upcoming(); track e.id) {
+            <app-event-card [event]="e" (join)="onJoin($event)" (interested)="onInterested($event)" (share)="onShare($event)" />
+          }
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Popular">
+      <div class="pad">
+        <div class="grid">
+          @for (e of popular(); track e.id) {
+            <app-event-card [event]="e" (join)="onJoin($event)" (interested)="onInterested($event)" (share)="onShare($event)" />
+          }
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Calendar">
+      <div class="pad">
+        <div class="single">
+          <app-event-calendar-placeholder [highlighted]="popular()" />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="My joined events">
+      <div class="pad">
+        <div class="single">
+          <app-my-events [events]="myJoined()" />
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

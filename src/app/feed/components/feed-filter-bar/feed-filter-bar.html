@@ -1,0 +1,41 @@
+<div class="bar sl-card">
+  <div class="top">
+    <mat-form-field appearance="outline" class="search">
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input
+        matInput
+        [formControl]="search"
+        placeholder="Search posts, businesses, societies, events..."
+        (input)="emitSearch()"
+      />
+      @if (search.value) {
+        <button type="button" mat-icon-button matSuffix aria-label="Clear" (click)="clearSearch()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="area">
+      <mat-icon matPrefix aria-hidden="true">place</mat-icon>
+      <mat-label>Area</mat-label>
+      <mat-select [value]="selectedArea" (selectionChange)="onAreaChanged($event.value)">
+        @for (a of areas; track a) {
+          <mat-option [value]="a">{{ a }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-chip-set class="chips" aria-label="Feed category filters">
+    @for (c of categories; track c.key) {
+      <app-category-chip
+        [label]="c.label"
+        [icon]="c.icon"
+        [value]="c.key"
+        [selected]="selectedCategory === c.key"
+        (toggled)="onChipToggle($event)"
+      />
+    }
+  </mat-chip-set>
+</div>
+

@@ -1,0 +1,71 @@
+<mat-toolbar class="hdr" [class.compact]="compact">
+  @if (compact) {
+    <button
+      type="button"
+      mat-icon-button
+      class="menu"
+      aria-label="Open menu"
+      (click)="menuToggle.emit()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+
+  <div class="acts">
+    <button
+      type="button"
+      mat-icon-button
+      [matTooltip]="'Notifications'"
+      [matBadge]="notificationsCount"
+      matBadgeColor="warn"
+      matBadgeSize="small"
+      aria-label="Notifications"
+    >
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <button
+      type="button"
+      mat-icon-button
+      [matTooltip]="'Messages'"
+      [matBadge]="messagesCount"
+      matBadgeColor="warn"
+      matBadgeSize="small"
+      aria-label="Messages"
+    >
+      <mat-icon>chat</mat-icon>
+    </button>
+
+    <button
+      type="button"
+      mat-button
+      class="profile"
+      [matMenuTriggerFor]="profileMenu"
+      #profileTrigger="matMenuTrigger"
+      [class.open]="profileTrigger.menuOpen"
+    >
+      <mat-icon aria-hidden="true" class="avatarIc">person</mat-icon>
+      <span class="label" [class.hidden]="compact">You</span>
+      <mat-icon aria-hidden="true" class="dd">expand_more</mat-icon>
+    </button>
+  </div>
+
+  <mat-menu #profileMenu="matMenu">
+    <button mat-menu-item routerLink="/app/profile">
+      <mat-icon>person</mat-icon>
+      <span>View Profile</span>
+    </button>
+    <button mat-menu-item routerLink="/app/settings">
+      <mat-icon>settings</mat-icon>
+      <span>Settings</span>
+    </button>
+    <button mat-menu-item (click)="switchRole.emit()">
+      <mat-icon>sync_alt</mat-icon>
+      <span>Switch Role</span>
+    </button>
+    <button mat-menu-item (click)="logout.emit()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

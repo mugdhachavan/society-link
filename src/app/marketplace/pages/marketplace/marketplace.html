@@ -1,0 +1,30 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ subtitle }}</div>
+    </div>
+
+    <button mat-button class="sl-create-btn" type="button" (click)="addItem()">
+      <span>Add item</span>
+      <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+    </button>
+  </div>
+
+  <app-marketplace-filter [value]="filters()" [locations]="locationsWithAll()" (valueChange)="setFilters($event)" />
+
+  <div class="sectionHead">
+    <div class="t">
+      <mat-icon aria-hidden="true">shopping_bag</mat-icon>
+      Listings
+    </div>
+    <div class="c">{{ filtered().length }} items</div>
+  </div>
+
+  <div class="grid">
+    @for (i of filtered(); track i.id) {
+      <app-marketplace-card [item]="i" (open)="openDetail($event)" (save)="toggleSave($event)" (chat)="chat($event)" (report)="report($event)" />
+    }
+  </div>
+</div>
+

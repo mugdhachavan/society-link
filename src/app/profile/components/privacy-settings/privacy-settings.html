@@ -1,0 +1,39 @@
+<mat-card class="sl-privacy">
+  <div class="sl-section__title">Privacy settings</div>
+  <div class="sl-section__subtitle">Control what others can see and how they can reach you.</div>
+
+  <div class="sl-privacy__grid">
+    <mat-slide-toggle [checked]="value.hideExactAddress" (change)="toggle('hideExactAddress', $event)">
+      Hide exact address
+    </mat-slide-toggle>
+
+    <mat-slide-toggle [checked]="value.showOnlyAreaName" (change)="toggle('showOnlyAreaName', $event)">
+      Show only area name
+    </mat-slide-toggle>
+
+    <mat-slide-toggle
+      [checked]="value.womenOnlyActivityVisibility"
+      (change)="toggle('womenOnlyActivityVisibility', $event)"
+    >
+      Women-only activity visibility
+    </mat-slide-toggle>
+
+    <mat-slide-toggle [checked]="value.hidePhoneNumber" (change)="toggle('hidePhoneNumber', $event)">
+      No direct phone number exposure
+    </mat-slide-toggle>
+
+    <mat-slide-toggle [checked]="value.emergencyContactEnabled" (change)="toggle('emergencyContactEnabled', $event)">
+      Emergency contact option
+    </mat-slide-toggle>
+  </div>
+
+  <mat-form-field class="sl-privacy__select" appearance="outline">
+    <mat-label>Who can message you</mat-label>
+    <mat-select [value]="value.allowMessagesFrom" (selectionChange)="setAllowMessagesFrom($event.value)">
+      <mat-option value="Everyone">Everyone</mat-option>
+      <mat-option value="Verified only">Verified only</mat-option>
+      <mat-option value="No one">No one</mat-option>
+    </mat-select>
+  </mat-form-field>
+</mat-card>
+

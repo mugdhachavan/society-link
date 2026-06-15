@@ -1,0 +1,84 @@
+<div class="chd">
+  <div mat-dialog-title class="chd-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">add_circle</mat-icon>
+      Create Help Request
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="chd-content" [formGroup]="form">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Request title</mat-label>
+        <input matInput formControlName="title" placeholder="e.g., Need plumber for leaking tap" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" required>
+          @for (c of categories; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Urgency</mat-label>
+        <mat-select formControlName="urgency" required>
+          @for (u of urgencies; track u) {
+            <mat-option [value]="u">{{ u }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Area</mat-label>
+        <mat-select formControlName="area" required>
+          @for (a of data.areas; track a) {
+            <mat-option [value]="a">{{ a }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Preferred time</mat-label>
+        <input matInput formControlName="preferredTime" placeholder="e.g., Today evening / 10–12" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="4" formControlName="description" placeholder="Add details like address hints, issue, constraints..." required></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contact preference</mat-label>
+        <mat-select formControlName="contactPreference" required>
+          @for (c of contactPrefs; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Visibility</mat-label>
+        <mat-select formControlName="visibility" required>
+          @for (v of visibilityRanges; track v) {
+            <mat-option [value]="v">{{ v }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="chd-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submit()">
+      <mat-icon aria-hidden="true">check</mat-icon>
+      Create
+    </button>
+  </div>
+</div>
+

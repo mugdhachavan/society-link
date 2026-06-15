@@ -1,0 +1,48 @@
+<mat-card class="sl-card sc">
+  <mat-card-content>
+    <div class="top">
+      <div class="ic">
+        <mat-icon aria-hidden="true">apartment</mat-icon>
+      </div>
+      <div class="meta">
+        <div class="nameRow">
+          <div class="name">{{ society.name }}</div>
+          <span class="ver" [class]="verificationClass" [matTooltip]="society.verification">
+            <mat-icon aria-hidden="true">{{ verificationIcon }}</mat-icon>
+            {{ society.verification }}
+          </span>
+        </div>
+        <div class="sub">
+          <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ society.area }}</span>
+          <span class="pill"><mat-icon aria-hidden="true">groups</mat-icon> {{ society.memberCount }} members</span>
+        </div>
+        <div class="labels">
+          @if (society.adminApprovalRequired) {
+            <mat-chip class="chip">
+              <mat-icon aria-hidden="true">admin_panel_settings</mat-icon>
+              Admin approval required
+            </mat-chip>
+          }
+          @if (society.inviteOnly) {
+            <mat-chip class="chip">
+              <mat-icon aria-hidden="true">vpn_key</mat-icon>
+              Invite code
+            </mat-chip>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="button" (click)="onJoin()" [disabled]="joinDisabled">
+        <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+        {{ joinLabel }}
+      </button>
+      <button mat-stroked-button type="button" (click)="onView()">
+        <mat-icon aria-hidden="true">dashboard</mat-icon>
+        View details
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+

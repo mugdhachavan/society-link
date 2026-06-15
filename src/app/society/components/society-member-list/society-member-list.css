@@ -1,0 +1,92 @@
+.ml {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.ml mat-card-content {
+  padding: 12px;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.t {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 1100;
+}
+
+.t mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.c {
+  color: var(--sl-muted);
+  font-weight: 1100;
+}
+
+.subh {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.st {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 1000;
+  color: var(--sl-muted);
+}
+
+.st mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: var(--sl-primary);
+}
+
+.tableWrap {
+  margin-top: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(248, 250, 252, 0.72);
+}
+
+.tbl {
+  width: 100%;
+}
+
+.acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.acts .mat-mdc-raised-button {
+  border-radius: 999px;
+  font-weight: 1000;
+}
+
+.nm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 950;
+}
+
+.ver {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  color: var(--sl-primary);
+}

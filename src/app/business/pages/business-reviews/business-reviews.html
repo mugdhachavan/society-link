@@ -1,0 +1,90 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="topGrid">
+    <mat-card class="sl-card summary">
+      <mat-card-content>
+        <div class="row">
+          <div>
+            <div class="k">Overall rating</div>
+            <div class="v">
+              {{ avgRating() | number:'1.1-1' }}
+              <span class="m">/ 5</span>
+            </div>
+            <div class="s">{{ breakdown().total }} reviews</div>
+          </div>
+          <button mat-stroked-button type="button" class="share" (click)="requestReviewLink()">
+            <mat-icon aria-hidden="true">share</mat-icon>
+            Get review link
+          </button>
+        </div>
+
+        <div class="bd">
+          @for (n of ratingBuckets; track n) {
+            <div class="b">
+              <div class="lbl">{{ n }} star</div>
+              <div class="bar"><span class="fill" [style.width.%]="pct(n)"></span></div>
+              <div class="cnt">{{ countFor(n) }}</div>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card tips">
+      <mat-card-content>
+        <div class="t">
+          <mat-icon aria-hidden="true">lightbulb</mat-icon>
+          Improve review quality
+        </div>
+        <ul class="list">
+          <li>Reply quickly to low ratings (even if itâ€™s just an apology).</li>
+          <li>Ask satisfied customers to leave a short comment.</li>
+          <li>Use offers to bring back first-time visitors.</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="sl-card shell">
+    <mat-card-content>
+      <div class="head">
+        <div class="h">
+          <div class="k">Review feed</div>
+          <div class="s">Filter and sort what you see (mock).</div>
+        </div>
+
+        <mat-form-field appearance="outline" class="sort">
+          <mat-label>Sort</mat-label>
+          <mat-select [value]="sort()" (selectionChange)="sort.set($event.value)">
+            <mat-option value="Newest">Newest</mat-option>
+            <mat-option value="Oldest">Oldest</mat-option>
+            <mat-option value="Highest">Highest rating</mat-option>
+            <mat-option value="Lowest">Lowest rating</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <mat-tab-group class="sl-rev-tabs" (selectedTabChange)="onTab($event)" mat-stretch-tabs="false" animationDuration="0ms">
+        <mat-tab label="All"></mat-tab>
+        <mat-tab label="Verified"></mat-tab>
+        <mat-tab label="Low ratings"></mat-tab>
+      </mat-tab-group>
+
+      <div class="listWrap">
+        @if (filtered().length === 0) {
+          <div class="empty">
+            <div class="t">No reviews in this view</div>
+            <div class="s">Try switching tabs or changing sort.</div>
+          </div>
+        } @else {
+          <div class="stack">
+            @for (r of filtered(); track r.id) {
+              <app-business-review-card [review]="r" />
+            }
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

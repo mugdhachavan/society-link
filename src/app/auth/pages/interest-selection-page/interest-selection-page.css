@@ -1,0 +1,37 @@
+.wrap {
+  padding: 24px 0 40px;
+}
+
+.wrap.embedded {
+  padding: 0;
+}
+
+.head h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.head p {
+  margin: 8px 0 18px;
+  color: var(--sl-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hint {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sl-muted);
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--sl-border);
+  background: rgba(255, 255, 255, 0.7);
+}
+

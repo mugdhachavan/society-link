@@ -1,0 +1,52 @@
+<mat-card class="sl-card bf-card">
+  <div class="bf-head">
+    <div class="title">
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      Filters
+    </div>
+    <button mat-button type="button" (click)="reset()">
+      <mat-icon aria-hidden="true">restart_alt</mat-icon>
+      Reset
+    </button>
+  </div>
+
+  <div class="bf-grid" [formGroup]="form">
+    <mat-form-field appearance="outline" class="span2">
+      <mat-label>Search</mat-label>
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+      <input matInput formControlName="query" placeholder="Search cafes, tutors, repair, tiffin..." />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        @for (c of categories; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Distance</mat-label>
+      <mat-select formControlName="distance">
+        @for (d of distances; track d) {
+          <mat-option [value]="d">{{ d }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Rating</mat-label>
+      <mat-select formControlName="rating">
+        @for (r of ratings; track r) {
+          <mat-option [value]="r">{{ r }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="toggle">
+      <mat-slide-toggle color="primary" formControlName="verifiedOnly">Verified only</mat-slide-toggle>
+    </div>
+  </div>
+</mat-card>
+

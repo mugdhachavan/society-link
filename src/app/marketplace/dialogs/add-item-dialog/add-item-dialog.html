@@ -1,0 +1,101 @@
+<div class="aid">
+  <div mat-dialog-title class="aid-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">add_circle</mat-icon>
+      Add marketplace item
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="aid-content" [formGroup]="form">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Item name</mat-label>
+        <input matInput formControlName="name" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category" required>
+          @for (c of categories; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" min="0" formControlName="price" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Condition</mat-label>
+        <mat-select formControlName="condition" required>
+          @for (c of conditions; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <mat-select formControlName="location" required>
+          @for (l of data.locations; track l) {
+            <mat-option [value]="l">{{ l }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          @for (s of statuses; track s) {
+            <mat-option [value]="s">{{ s }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contact preference</mat-label>
+        <mat-select formControlName="contactPreference" required>
+          @for (c of contactPrefs; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="4" formControlName="description" required></textarea>
+        @if (form.controls.description.touched && form.controls.description.invalid) {
+          <mat-error>Description must be at least 10 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="span2 up">
+        <div class="uTitle">
+          <mat-icon aria-hidden="true">photo_library</mat-icon>
+          Upload images UI
+        </div>
+        <input type="file" multiple (change)="onImagesSelected($any($event.target).files)" />
+        @if (form.value.images) {
+          <div class="file">
+            <mat-icon aria-hidden="true">image</mat-icon>
+            {{ form.value.images }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="aid-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submit()">
+      <mat-icon aria-hidden="true">check</mat-icon>
+      Add item
+    </button>
+  </div>
+</div>
+

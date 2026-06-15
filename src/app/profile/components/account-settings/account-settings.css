@@ -1,0 +1,42 @@
+.sl-account {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.sl-section__title {
+  padding: 14px 14px 0 14px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.84);
+}
+
+.sl-section__subtitle {
+  padding: 4px 14px 10px 14px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+}
+
+.sl-account__grid {
+  padding: 10px 14px 14px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sl-account__grid button {
+  justify-content: flex-start;
+}
+
+.sl-account__grid button[mat-flat-button] {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .sl-account__grid {
+    grid-template-columns: 1fr;
+  }
+  .sl-account__grid button {
+    width: 100%;
+  }
+}

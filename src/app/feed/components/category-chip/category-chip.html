@@ -1,0 +1,7 @@
+<mat-chip-option class="chip" [selected]="selected" (selectionChange)="toggle()">
+  @if (icon) {
+    <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+  }
+  <span>{{ label }}</span>
+</mat-chip-option>
+

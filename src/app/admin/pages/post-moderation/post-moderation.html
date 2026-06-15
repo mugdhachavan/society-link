@@ -1,0 +1,55 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<app-admin-table
+  title="Moderation queue"
+  subtitle="Reported posts waiting for review"
+  searchPlaceholder="Search queue"
+  [searchValue]="search()"
+  (searchValueChange)="setSearch($event)"
+  filterLabel="Status"
+  [filterValue]="statusFilter()"
+  [filterOptions]="[
+    { label: 'All', value: null },
+    { label: 'Queued', value: 'Queued' },
+    { label: 'Kept', value: 'Kept' },
+    { label: 'Removed', value: 'Removed' }
+  ]"
+  (filterValueChange)="setStatus($event)"
+>
+  <div class="sl-mod-grid">
+    <mat-card class="sl-mod" *ngFor="let i of filtered()">
+      <div class="sl-mod__top">
+        <div class="sl-mod__title">{{ i.category }}</div>
+        <span class="sl-status-chip" [attr.data-status]="i.status">{{ i.status }}</span>
+      </div>
+
+      <div class="sl-mod__content">“{{ i.content }}”</div>
+
+      <div class="sl-mod__meta">
+        <span><mat-icon aria-hidden="true">person</mat-icon> {{ i.postedBy }}</span>
+        <span><mat-icon aria-hidden="true">flag</mat-icon> {{ i.reportCount }} reports</span>
+        <span><mat-icon aria-hidden="true">report</mat-icon> {{ i.topReason }}</span>
+      </div>
+
+      <div class="sl-mod__actions">
+        <button mat-stroked-button type="button" (click)="keep(i)">
+          <mat-icon>done</mat-icon>
+          Keep
+        </button>
+        <button mat-stroked-button color="warn" type="button" (click)="remove(i)">
+          <mat-icon>delete</mat-icon>
+          Remove
+        </button>
+        <button mat-stroked-button type="button" (click)="warn(i)">
+          <mat-icon>feedback</mat-icon>
+          Warn
+        </button>
+        <button mat-stroked-button type="button" (click)="block(i)">
+          <mat-icon>block</mat-icon>
+          Block
+        </button>
+      </div>
+    </mat-card>
+  </div>
+</app-admin-table>
+

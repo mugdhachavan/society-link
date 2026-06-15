@@ -1,0 +1,30 @@
+.sl-chat-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sl-chat-body {
+  flex: 1;
+  padding: 14px 12px;
+  overflow: auto;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.01));
+}
+
+.sl-chat-day {
+  width: fit-content;
+  margin: 0 auto 12px auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.58);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sl-chat-msg {
+  display: flex;
+  margin: 8px 0;
+}
+

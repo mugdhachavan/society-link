@@ -1,0 +1,7 @@
+<div class="sl-bubble" [class.is-me]="message.sender === 'me'">
+  <div class="sl-bubble__text">{{ message.text }}</div>
+  <div class="sl-bubble__meta">
+    <span class="sl-bubble__time">{{ message.createdAt | date: 'shortTime' }}</span>
+  </div>
+</div>
+

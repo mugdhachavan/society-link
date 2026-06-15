@@ -1,0 +1,116 @@
+<div class="cad">
+  <div mat-dialog-title class="cad-title">
+    <div class="t">
+      <mat-icon aria-hidden="true">add_circle</mat-icon>
+      Create Activity Request
+    </div>
+    <button mat-icon-button type="button" (click)="close()" aria-label="Close">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="cad-content" [formGroup]="form">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Activity name</mat-label>
+        <input matInput formControlName="activityName" placeholder="e.g., Pickleball at Nearby Court" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Activity type</mat-label>
+        <mat-select formControlName="activityType" required>
+          @for (t of activityTypes; track t) {
+            <mat-option [value]="t">{{ t }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.activityType.touched && form.controls.activityType.invalid) {
+          <mat-error>Activity type is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="dp" formControlName="date" required />
+        <mat-datepicker-toggle matSuffix [for]="dp" />
+        <mat-datepicker #dp />
+        @if (form.controls.date.touched && form.controls.date.invalid) {
+          <mat-error>Date is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Time from</mat-label>
+        <input matInput type="time" formControlName="timeFrom" required />
+        @if (form.controls.timeFrom.touched && form.controls.timeFrom.invalid) {
+          <mat-error>Start time is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Time to</mat-label>
+        <input matInput type="time" formControlName="timeTo" required />
+        @if (form.controls.timeTo.touched && form.controls.timeTo.invalid) {
+          <mat-error>End time is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" placeholder="e.g., Nearby Court / Clubhouse / Library" required />
+        @if (form.controls.location.touched && form.controls.location.invalid) {
+          <mat-error>Location is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Required participants</mat-label>
+        <input matInput type="number" formControlName="requiredParticipants" min="1" required />
+        @if (form.controls.requiredParticipants.touched && form.controls.requiredParticipants.invalid) {
+          <mat-error>Minimum 1 participant</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Skill level</mat-label>
+        <mat-select formControlName="skillLevel" required>
+          @for (s of skillLevels; track s) {
+            <mat-option [value]="s">{{ s }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Gender preference (optional)</mat-label>
+        <mat-select formControlName="genderPreference">
+          <mat-option [value]="null">No preference</mat-option>
+          @for (g of genders; track g) {
+            <mat-option [value]="g">{{ g }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Visibility range</mat-label>
+        <mat-select formControlName="visibilityRange" required>
+          @for (v of visibilityRanges; track v) {
+            <mat-option [value]="v">{{ v }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span2">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="3" placeholder="Add details like equipment, meeting point, pace, etc."></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div mat-dialog-actions align="end" class="cad-actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submit()">
+      <mat-icon aria-hidden="true">check</mat-icon>
+      Create
+    </button>
+  </div>
+</div>
+

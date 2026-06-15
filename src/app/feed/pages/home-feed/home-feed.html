@@ -1,0 +1,65 @@
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>{{ pageTitle }}</h1>
+      <div class="sub">{{ locationSubtitle }}</div>
+    </div>
+    <button mat-button class="sl-create-btn" type="button" (click)="openCreatePostDialog()">
+      <span>Create Post</span>
+      <mat-icon aria-hidden="true" class="plusIc">add</mat-icon>
+    </button>
+  </div>
+
+  <mat-card class="sl-card composer">
+    <mat-card-content class="composerContent">
+      <div class="avatar">Y</div>
+      <button class="prompt" type="button" (click)="openCreatePostDialog()">
+        What’s happening around you?
+      </button>
+      <div class="quick">
+        <button mat-stroked-button type="button" (click)="openCreatePostDialog('general')">
+          <mat-icon aria-hidden="true">send</mat-icon>
+          Post
+        </button>
+        <button mat-stroked-button type="button" (click)="openCreatePostDialog('activity')">
+          <mat-icon aria-hidden="true">sports_handball</mat-icon>
+          Activity
+        </button>
+        <button mat-stroked-button type="button" (click)="openCreatePostDialog('alert')">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          Alert
+        </button>
+        <button mat-stroked-button type="button" (click)="openCreatePostDialog('recommendation')">
+          <mat-icon aria-hidden="true">thumb_up</mat-icon>
+          Recommendation
+        </button>
+        <button mat-stroked-button type="button" (click)="openCreatePostDialog('event')">
+          <mat-icon aria-hidden="true">event</mat-icon>
+          Event
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <app-feed-filter-bar
+    [categories]="categories"
+    [selectedCategory]="selectedCategory()"
+    [areas]="areas"
+    [selectedArea]="selectedArea()"
+    (categoryChange)="setCategory($event)"
+    (areaChange)="setArea($event)"
+    (searchChange)="setQuery($event)"
+  />
+
+  <div class="list">
+    @for (p of filtered(); track p.id) {
+      <app-post-card
+        [post]="p"
+        (like)="onLike($event)"
+        (save)="onSave($event)"
+        (share)="onShare($event)"
+        (report)="onReport($event)"
+      />
+    }
+  </div>
+</div>

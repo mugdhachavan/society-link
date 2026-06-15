@@ -1,0 +1,42 @@
+<mat-card class="sl-card alf-card">
+  <div class="alf-head">
+    <div class="title">
+      <mat-icon aria-hidden="true">tune</mat-icon>
+      Filters
+    </div>
+    <button mat-button type="button" (click)="reset()">
+      <mat-icon aria-hidden="true">restart_alt</mat-icon>
+      Reset
+    </button>
+  </div>
+
+  <div class="alf-grid" [formGroup]="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Severity</mat-label>
+      <mat-select formControlName="severity">
+        @for (s of severities; track s) {
+          <mat-option [value]="s">{{ s }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Area</mat-label>
+      <mat-select formControlName="area">
+        @for (a of areas; track a) {
+          <mat-option [value]="a">{{ a }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        @for (s of statuses; track s) {
+          <mat-option [value]="s">{{ s }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-card>
+

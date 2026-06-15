@@ -1,0 +1,42 @@
+<mat-card class="sl-card spc">
+  <mat-card-content>
+    <div class="top">
+      <div class="cat">
+        <mat-icon aria-hidden="true">forum</mat-icon>
+        {{ post.category }}
+      </div>
+      <button mat-icon-button type="button" [matMenuTriggerFor]="m" aria-label="More">
+        <mat-icon aria-hidden="true">more_vert</mat-icon>
+      </button>
+      <mat-menu #m="matMenu">
+        <button mat-menu-item type="button" (click)="onReport()">
+          <mat-icon aria-hidden="true">flag</mat-icon>
+          <span>Report</span>
+        </button>
+        @if (canModerate) {
+          <button mat-menu-item type="button" (click)="onRemove()">
+            <mat-icon aria-hidden="true">delete</mat-icon>
+            <span>Remove</span>
+          </button>
+        }
+      </mat-menu>
+    </div>
+
+    <div class="title">{{ post.title }}</div>
+    <div class="body">{{ post.body }}</div>
+
+    @if (post.tags?.length) {
+      <mat-chip-set class="tags" aria-label="Tags">
+        @for (t of post.tags ?? []; track t) {
+          <mat-chip class="tag">{{ t }}</mat-chip>
+        }
+      </mat-chip-set>
+    }
+
+    <div class="meta">
+      <span class="pill"><mat-icon aria-hidden="true">person</mat-icon> {{ post.createdBy }}</span>
+      <span class="pill"><mat-icon aria-hidden="true">schedule</mat-icon> {{ post.createdAt | date: 'MMM d, h:mm a' }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>
+

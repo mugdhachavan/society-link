@@ -1,0 +1,264 @@
+<div class="wrap">
+  <div class="topbar">
+    <button mat-stroked-button type="button" (click)="back()">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Back
+    </button>
+
+    <button mat-button type="button" [matMenuTriggerFor]="m" class="adminMenu">
+      <mat-icon aria-hidden="true">settings</mat-icon>
+      Admin actions
+    </button>
+    <mat-menu #m="matMenu">
+      <button mat-menu-item type="button" (click)="isSocietyAdmin.set(!isSocietyAdmin())">
+        <mat-icon aria-hidden="true">admin_panel_settings</mat-icon>
+        <span>Toggle admin: {{ isSocietyAdmin() ? 'ON' : 'OFF' }}</span>
+      </button>
+      <button mat-menu-item type="button" disabled>
+        <mat-icon aria-hidden="true">verified</mat-icon>
+        <span>{{ society().verification }}</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <mat-card class="sl-card hero">
+    <mat-card-content class="hc">
+      <div class="ic">
+        <mat-icon aria-hidden="true">apartment</mat-icon>
+      </div>
+      <div class="meta">
+        <div class="nameRow">
+          <div class="name">{{ society().name }}</div>
+          @if (society().verification === 'Verified') {
+            <span class="ver" matTooltip="Verified society">
+              <mat-icon aria-hidden="true">verified</mat-icon>
+              Verified
+            </span>
+          } @else {
+            <span class="ver alt">
+              <mat-icon aria-hidden="true">hourglass_top</mat-icon>
+              {{ society().verification }}
+            </span>
+          }
+        </div>
+        <div class="sub">
+          <span class="pill"><mat-icon aria-hidden="true">location_on</mat-icon> {{ society().area }}</span>
+          <span class="pill"><mat-icon aria-hidden="true">groups</mat-icon> {{ members().length }} members</span>
+        </div>
+        <div class="heroStats">
+          <div class="statPill">
+            <span class="statValue">{{ announcements().length }}</span>
+            <span class="statLabel">Announcements</span>
+          </div>
+          <div class="statPill">
+            <span class="statValue">{{ posts().length }}</span>
+            <span class="statLabel">Posts</span>
+          </div>
+          <div class="statPill">
+            <span class="statValue">{{ polls().length }}</span>
+            <span class="statLabel">Polls</span>
+          </div>
+          <div class="statPill">
+            <span class="statValue">{{ complaints().length }}</span>
+            <span class="statLabel">Complaints</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="features">
+    @for (f of features; track f.title) {
+      <mat-card class="sl-card feat">
+        <mat-card-content>
+          <div class="ft">
+            <mat-icon aria-hidden="true">{{ f.icon }}</mat-icon>
+            <div>
+              <div class="a">{{ f.title }}</div>
+              <div class="b">{{ f.desc }}</div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+  <!-- Desktop / tablet layout -->
+  <div class="desk">
+    <div class="main">
+      <app-society-admin-controls
+        [isAdmin]="isSocietyAdmin()"
+        (createAnnouncement)="addAnnouncement($event)"
+        (createPoll)="addPoll($event)"
+        (createPost)="addPost($event)"
+      />
+
+      <mat-card class="sl-card sec">
+        <mat-card-content>
+          <div class="sh">
+            <div>
+              <div class="t"><mat-icon aria-hidden="true">campaign</mat-icon> Announcements</div>
+              <div class="secSub">Pinned notices, updates, and society-wide reminders.</div>
+            </div>
+          </div>
+          <div class="stack">
+            @for (a of announcements(); track a.id) {
+              <app-society-announcement [ann]="a" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="sl-card sec">
+        <mat-card-content>
+          <div class="sh">
+            <div>
+              <div class="t"><mat-icon aria-hidden="true">forum</mat-icon> Society posts</div>
+              <div class="secSub">Resident discussions, notices, and everyday updates.</div>
+            </div>
+            <mat-form-field appearance="outline" class="catSel">
+              <mat-label>Filter</mat-label>
+              <mat-select [value]="postCategory()" (selectionChange)="setCategory($event.value)">
+                <mat-option value="All">All</mat-option>
+                @for (c of (['Maintenance Discussion','Security Alerts','Parking Issues','Water Updates','Events','Lost and Found','Maid/Cook Recommendations','Notice Board']); track c) {
+                  <mat-option [value]="c">{{ c }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="stack">
+            @for (p of filteredPosts(); track p.id) {
+              <app-society-post-card [post]="p" [canModerate]="isSocietyAdmin()" (report)="reportPost($event)" (remove)="removePost($event)" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="two">
+        <mat-card class="sl-card sec">
+          <mat-card-content>
+            <div class="sh">
+              <div>
+                <div class="t"><mat-icon aria-hidden="true">poll</mat-icon> Polls</div>
+                <div class="secSub">Quick voting on common society decisions.</div>
+              </div>
+            </div>
+            <div class="stack">
+              @for (p of polls(); track p.id) {
+                <app-society-poll [poll]="p" (vote)="vote($event)" />
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="sl-card sec">
+          <mat-card-content>
+            <div class="sh">
+              <div>
+                <div class="t"><mat-icon aria-hidden="true">report_problem</mat-icon> Complaints</div>
+                <div class="secSub">Track open issues and resolve them with transparency.</div>
+              </div>
+            </div>
+            <div class="stack">
+              @for (c of complaints(); track c.id) {
+                <app-society-complaint-card [complaint]="c" [canResolve]="isSocietyAdmin()" (resolve)="resolveComplaint($event)" />
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <aside class="side">
+      <app-society-member-list
+        [isAdmin]="isSocietyAdmin()"
+        [members]="members()"
+        [approvalRequests]="approvalRequests()"
+        (approve)="approveMember($event)"
+        (removeMember)="removeMember($event)"
+      />
+
+      <mat-card class="sl-card sec">
+        <mat-card-content>
+          <div class="sh">
+            <div>
+              <div class="t"><mat-icon aria-hidden="true">event</mat-icon> Events</div>
+              <div class="secSub">Upcoming gatherings and planned society activities.</div>
+            </div>
+          </div>
+          <div class="stack">
+            @for (e of events(); track e.id) {
+              <div class="evt">
+                <div class="a">{{ e.title }}</div>
+                <div class="b">{{ e.when }} · {{ e.where }}</div>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </aside>
+  </div>
+
+  <!-- Mobile tabs layout -->
+  <div class="mob">
+    <mat-tab-group>
+      <mat-tab label="Announcements">
+        <div class="pad">
+          <div class="stack">
+            @for (a of announcements(); track a.id) {
+              <app-society-announcement [ann]="a" />
+            }
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Polls">
+        <div class="pad">
+          <div class="stack">
+            @for (p of polls(); track p.id) {
+              <app-society-poll [poll]="p" (vote)="vote($event)" />
+            }
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Complaints">
+        <div class="pad">
+          <div class="stack">
+            @for (c of complaints(); track c.id) {
+              <app-society-complaint-card [complaint]="c" [canResolve]="isSocietyAdmin()" (resolve)="resolveComplaint($event)" />
+            }
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Members">
+        <div class="pad">
+          <app-society-member-list
+            [isAdmin]="isSocietyAdmin()"
+            [members]="members()"
+            [approvalRequests]="approvalRequests()"
+            (approve)="approveMember($event)"
+            (removeMember)="removeMember($event)"
+          />
+        </div>
+      </mat-tab>
+      <mat-tab label="Posts">
+        <div class="pad">
+          <div class="stack">
+            @for (p of filteredPosts(); track p.id) {
+              <app-society-post-card [post]="p" [canModerate]="isSocietyAdmin()" (report)="reportPost($event)" (remove)="removePost($event)" />
+            }
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Admin">
+        <div class="pad">
+          <app-society-admin-controls
+            [isAdmin]="isSocietyAdmin()"
+            (createAnnouncement)="addAnnouncement($event)"
+            (createPoll)="addPoll($event)"
+            (createPost)="addPost($event)"
+          />
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

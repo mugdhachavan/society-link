@@ -1,0 +1,32 @@
+.sl-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sl-input__field {
+  flex: 1;
+}
+
+:host ::ng-deep .sl-input__field .mat-mdc-form-field-infix {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+  .sl-input {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  button[mat-flat-button] {
+    min-width: 44px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+

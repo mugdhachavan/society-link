@@ -1,0 +1,78 @@
+<div class="wrap" [class.embedded]="embedded">
+  @if (!embedded) {
+    <div class="sl-container head">
+      <h1>Join a society (optional)</h1>
+      <p>Join with an invite code, search your society, or skip for now.</p>
+    </div>
+  }
+
+  <div class="sl-container">
+    <mat-card class="sl-card">
+      <mat-card-content>
+        <form class="grid" [formGroup]="activeForm">
+          <mat-form-field appearance="outline">
+            <mat-label>Option</mat-label>
+            <mat-select formControlName="mode">
+              <mat-option value="invite">Join using invite code</mat-option>
+              <mat-option value="search">Search society</mat-option>
+              <mat-option value="skip">Skip for now</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          @if (mode === 'invite') {
+            <div class="row">
+              <mat-form-field appearance="outline">
+                <mat-label>Invite Code</mat-label>
+                <input matInput formControlName="inviteCode" placeholder="e.g., SL-4821" />
+                @if (
+                  activeForm.get('inviteCode')?.touched &&
+                  activeForm.get('inviteCode')?.invalid
+                ) {
+                  <mat-error>Invite code required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Flat Number</mat-label>
+                <input matInput formControlName="flatNumber" placeholder="e.g., B-1203" />
+              </mat-form-field>
+            </div>
+          }
+
+          @if (mode === 'search') {
+            <div class="row">
+              <mat-form-field appearance="outline">
+                <mat-label>Society Name</mat-label>
+                <input matInput formControlName="societyName" placeholder="Start typing…" />
+                @if (
+                  activeForm.get('societyName')?.touched &&
+                  activeForm.get('societyName')?.invalid
+                ) {
+                  <mat-error>Society name required</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Flat Number</mat-label>
+                <input matInput formControlName="flatNumber" placeholder="Optional" />
+              </mat-form-field>
+            </div>
+
+            <div class="search-dummy">
+              <mat-icon aria-hidden="true">search</mat-icon>
+              Search results are dummy (frontend-only).
+            </div>
+          }
+
+          @if (mode === 'skip') {
+            <div class="skip">
+              <mat-icon aria-hidden="true">fast_forward</mat-icon>
+              You can join a society later from your profile settings.
+            </div>
+          }
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

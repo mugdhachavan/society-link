@@ -1,0 +1,28 @@
+<mat-card class="sl-card oc" [class.compact]="compact">
+  <mat-card-content>
+    <div class="top">
+      <div class="t">
+        <mat-icon aria-hidden="true">local_offer</mat-icon>
+        {{ offer.title }}
+      </div>
+      <mat-chip-set aria-label="Offer status">
+        <mat-chip class="chip" [class.on]="offer.active">
+          {{ offer.active ? 'Active' : 'Inactive' }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+
+    <div class="desc">{{ offer.description }}</div>
+    <div class="meta">
+      <span class="pill" matTooltip="Valid till">
+        <mat-icon aria-hidden="true">event</mat-icon>
+        {{ offer.validTillISO | date: 'MMM d' }}
+      </span>
+      <span class="pill" matTooltip="Offer clicks">
+        <mat-icon aria-hidden="true">ads_click</mat-icon>
+        {{ offer.clicks }} clicks
+      </span>
+    </div>
+  </mat-card-content>
+</mat-card>
+

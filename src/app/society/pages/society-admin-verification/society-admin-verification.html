@@ -1,0 +1,64 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <mat-card class="sl-card shell">
+    <mat-card-content>
+      <div class="top">
+        <mat-form-field appearance="outline" class="search">
+          <mat-label>Search requests</mat-label>
+          <input matInput [value]="query()" (input)="setQuery($any($event.target).value || '')" placeholder="Name, flat, mobile" />
+        </mat-form-field>
+        <button mat-stroked-button type="button" class="clear" (click)="setQuery('')" [disabled]="!query()">
+          <mat-icon aria-hidden="true">close</mat-icon>
+          Clear
+        </button>
+      </div>
+
+      @if (filtered().length === 0) {
+        <div class="empty">No pending requests.</div>
+      } @else {
+        <div class="tableWrap">
+          <table mat-table [dataSource]="filtered()" class="tbl">
+            <ng-container matColumnDef="residentName">
+              <th mat-header-cell *matHeaderCellDef>Resident</th>
+              <td mat-cell *matCellDef="let r">{{ r.residentName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="flat">
+              <th mat-header-cell *matHeaderCellDef>Flat</th>
+              <td mat-cell *matCellDef="let r">{{ r.flat }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="mobileMasked">
+              <th mat-header-cell *matHeaderCellDef>Mobile</th>
+              <td mat-cell *matCellDef="let r">{{ r.mobileMasked }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef>Requested</th>
+              <td mat-cell *matCellDef="let r">{{ r.createdAt | date:'MMM d, h:mm a' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let r" class="acts">
+                <button mat-button type="button" (click)="approve(r)">
+                  <mat-icon aria-hidden="true">check_circle</mat-icon>
+                  Approve
+                </button>
+                <button mat-button type="button" (click)="reject(r)">
+                  <mat-icon aria-hidden="true">cancel</mat-icon>
+                  Reject
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
+

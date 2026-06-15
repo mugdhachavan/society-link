@@ -1,0 +1,11 @@
+<mat-card class="sl-admin-stat" [attr.data-tone]="tone">
+  <div class="sl-admin-stat__icon" aria-hidden="true">
+    <mat-icon>{{ icon }}</mat-icon>
+  </div>
+  <div class="sl-admin-stat__main">
+    <div class="sl-admin-stat__label">{{ label }}</div>
+    <div class="sl-admin-stat__value">{{ value }}</div>
+    <div class="sl-admin-stat__hint" *ngIf="hint">{{ hint }}</div>
+  </div>
+</mat-card>
+

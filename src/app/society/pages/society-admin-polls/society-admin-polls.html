@@ -1,0 +1,70 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <div class="grid">
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">post_add</mat-icon> Create poll</div>
+          <div class="hint">{{ active() }} active</div>
+        </div>
+
+        <div class="form" [formGroup]="form">
+          <mat-form-field appearance="outline">
+            <mat-label>Question</mat-label>
+            <input matInput formControlName="question" />
+          </mat-form-field>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Option A</mat-label>
+              <input matInput formControlName="optionA" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Option B</mat-label>
+              <input matInput formControlName="optionB" />
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Option C (optional)</mat-label>
+            <input matInput formControlName="optionC" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Expiry (days)</mat-label>
+            <input matInput type="number" formControlName="expiresInDays" min="1" max="30" />
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="button" class="cta" (click)="create()">
+            <mat-icon aria-hidden="true">poll</mat-icon>
+            Create poll
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="sl-card panel">
+      <mat-card-content>
+        <div class="ph">
+          <div class="t"><mat-icon aria-hidden="true">inbox</mat-icon> Poll feed</div>
+        </div>
+
+        @if (polls().length === 0) {
+          <div class="empty">No polls yet.</div>
+        } @else {
+          <div class="stack">
+            @for (p of polls(); track p.id) {
+              <div class="item">
+                <app-society-poll [poll]="p" [canCreate]="true" (vote)="vote($event)" />
+                <div class="actions">
+                  <button mat-button type="button" (click)="expire(p)">
+                    <mat-icon aria-hidden="true">schedule</mat-icon>
+                    Expire
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

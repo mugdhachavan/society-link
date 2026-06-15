@@ -1,0 +1,28 @@
+<mat-card class="sl-account">
+  <div class="sl-section__title">Account settings</div>
+  <div class="sl-section__subtitle">Security and preferences (frontend-only).</div>
+
+  <div class="sl-account__grid">
+    <button mat-stroked-button type="button" (click)="changePassword.emit()">
+      <mat-icon>password</mat-icon>
+      Change password
+    </button>
+    <button mat-stroked-button type="button" (click)="openNotifications.emit()">
+      <mat-icon>notifications</mat-icon>
+      Notification preferences
+    </button>
+    <button mat-stroked-button type="button" (click)="blockedUsers.emit()">
+      <mat-icon>block</mat-icon>
+      Blocked users
+    </button>
+    <button mat-stroked-button color="warn" type="button" (click)="deleteAccount.emit()">
+      <mat-icon>delete_forever</mat-icon>
+      Delete account
+    </button>
+    <button mat-flat-button color="primary" type="button" (click)="logout.emit()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </div>
+</mat-card>
+

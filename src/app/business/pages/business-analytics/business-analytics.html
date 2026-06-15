@@ -1,0 +1,91 @@
+<app-page-header [title]="title" [subtitle]="subtitle" [icon]="icon" />
+
+<div class="wrap">
+  <mat-card class="sl-card shell">
+    <mat-card-content>
+      <div class="top">
+        <mat-tab-group
+          class="sl-ana-tabs"
+          [selectedIndex]="range()==='7d' ? 0 : 1"
+          (selectedIndexChange)="range.set($event === 1 ? '30d' : '7d')"
+          mat-stretch-tabs="false"
+          animationDuration="0ms"
+        >
+          <mat-tab label="Last 7 days"></mat-tab>
+          <mat-tab label="Last 30 days"></mat-tab>
+        </mat-tab-group>
+
+        <button mat-stroked-button type="button" class="export" (click)="exportCsv()">
+          <mat-icon aria-hidden="true">download</mat-icon>
+          Export
+        </button>
+      </div>
+
+      <div class="kpis">
+        @for (m of metrics(); track m.label) {
+          <mat-card class="sl-card kpi">
+            <mat-card-content>
+              <div class="k"><mat-icon aria-hidden="true">{{ m.icon }}</mat-icon> {{ m.label }}</div>
+              <div class="v">{{ m.value | number }}</div>
+              <div class="d" [class.up]="m.deltaPct>=0" [class.down]="m.deltaPct<0">
+                <mat-icon aria-hidden="true">{{ m.deltaPct>=0 ? 'trending_up' : 'trending_down' }}</mat-icon>
+                {{ m.deltaPct | number:'1.0-0' }}%
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+
+      <div class="grid">
+        <mat-card class="sl-card panel">
+          <mat-card-content>
+            <div class="ph">
+              <div class="t"><mat-icon aria-hidden="true">show_chart</mat-icon> Reach trend</div>
+              <div class="sub">Simple mock trend (relative scale)</div>
+            </div>
+
+            <div class="bars" aria-label="Trend chart">
+              @for (v of chart().values; track $index) {
+                <div class="bar">
+                  <div class="h" [style.height.%]="pct(v)"></div>
+                </div>
+              }
+            </div>
+
+            <div class="x">
+              @for (l of chart().labels; track l) {
+                <div class="xl">{{ l }}</div>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="sl-card panel">
+          <mat-card-content>
+            <div class="ph">
+              <div class="t"><mat-icon aria-hidden="true">local_offer</mat-icon> Top offers</div>
+              <div class="sub">Highest click offers</div>
+            </div>
+
+            @if (topOffers().length === 0) {
+              <div class="empty">No offers in mock data.</div>
+            } @else {
+              <div class="offers">
+                @for (o of topOffers(); track o.id) {
+                  <div class="offer">
+                    <div class="a">{{ o.title }}</div>
+                    <div class="b">
+                      <span class="pill"><mat-icon aria-hidden="true">ads_click</mat-icon> {{ o.clicks }} clicks</span>
+                      <span class="pill"><mat-icon aria-hidden="true">event</mat-icon> Till {{ o.validTillISO | date:'MMM d' }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

@@ -1,0 +1,69 @@
+<div class="sl-edit">
+  <div class="sl-edit__title">
+    <mat-icon aria-hidden="true">edit</mat-icon>
+    Edit profile
+  </div>
+
+  <div class="sl-edit__avatar">
+    <div class="sl-avatar" [style.background]="draft.avatarColor">{{ draft.avatarText }}</div>
+    <div class="sl-edit__avatar-actions">
+      <button mat-stroked-button type="button">
+        <mat-icon>upload</mat-icon>
+        Upload photo (mock)
+      </button>
+      <div class="sl-edit__hint">Upload is UI-only for now.</div>
+    </div>
+  </div>
+
+  <div class="sl-edit__grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Full name</mat-label>
+      <input matInput [(ngModel)]="draft.fullName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput [(ngModel)]="draft.email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mobile number</mat-label>
+      <input matInput [(ngModel)]="draft.mobile" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Area</mat-label>
+      <input matInput [(ngModel)]="draft.area" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Society</mat-label>
+      <input matInput [(ngModel)]="draft.societyName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Flat number</mat-label>
+      <input matInput [(ngModel)]="draft.flatNumber" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="sl-edit__span">
+      <mat-label>Bio</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="draft.bio"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Role</mat-label>
+      <mat-select [(ngModel)]="draft.role">
+        <mat-option value="Resident">Resident</mat-option>
+        <mat-option value="Society Admin">Society Admin</mat-option>
+        <mat-option value="Business Owner">Business Owner</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="sl-edit__actions">
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-flat-button color="primary" type="button" (click)="save()">Save</button>
+  </div>
+</div>
+

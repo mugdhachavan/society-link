@@ -1,0 +1,60 @@
+<div class="sl-page">
+  <div class="sl-container sl-auth-layout">
+    <aside class="sl-auth-aside">
+      <h1>Verify OTP</h1>
+      <p>
+        Enter the 6-digit code to continue onboarding. This is a dummy UI-only
+        verification step.
+      </p>
+      <div class="tips">
+        <div class="tip">
+          <mat-icon aria-hidden="true">sms</mat-icon>
+          OTP sent to your registered mobile/email
+        </div>
+        <div class="tip">
+          <mat-icon aria-hidden="true">schedule</mat-icon>
+          Code expires in 10 minutes (dummy)
+        </div>
+      </div>
+    </aside>
+
+    <div class="sl-auth-form">
+      <mat-card class="sl-card">
+        <mat-card-header>
+          <mat-card-title>OTP Verification</mat-card-title>
+          <mat-card-subtitle>Enter 6-digit code</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form class="sl-form-grid" [formGroup]="form" (ngSubmit)="verify()">
+            <mat-form-field appearance="outline">
+              <mat-label>OTP</mat-label>
+              <input
+                matInput
+                inputmode="numeric"
+                maxlength="6"
+                formControlName="otp"
+                placeholder="123456"
+              />
+              @if (form.controls.otp.touched && form.controls.otp.invalid) {
+                <mat-error>Enter a valid 6-digit OTP</mat-error>
+              }
+            </mat-form-field>
+
+            <button class="sl-full" mat-raised-button color="primary" type="submit">
+              Verify &amp; Continue
+            </button>
+
+            <div class="actions">
+              <button type="button" mat-button color="primary" (click)="resend()">
+                Resend OTP
+              </button>
+              <a mat-button routerLink="/login">Back to login</a>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
